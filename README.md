@@ -12,7 +12,10 @@ encuentros/            Código de cada encuentro (demo y práctica)
   02-donde-vive-la-regla/
   03-pruebas-que-detectan/
   04-integracion-continua/
-plantilla-proyecto/    Punto de partida para tu repositorio
+  05-documentos-y-colecciones/
+plantilla-proyecto/    Punto de partida para tu repositorio (con compose.yaml y .env.example)
+compose.yaml           MongoDB del curso (docker compose up -d)
+.env.example           Variables de entorno de ejemplo (MONGO_URI)
 ```
 
 Las soluciones de referencia se publican **después** de cada encuentro.
@@ -25,6 +28,19 @@ cd estudia-backend-python
 git pull          # al inicio de cada encuentro, para traer lo nuevo
 python3 encuentros/01-reglas-de-un-servicio/inventario_v1.py
 ```
+
+## MongoDB del curso
+
+Desde el encuentro 5 trabajamos con MongoDB. Con [Docker](https://docs.docker.com/get-docker/) instalado, desde la raíz de este repositorio:
+
+```bash
+docker compose up -d                          # enciende MongoDB 8 (la primera vez lo descarga)
+export MONGO_URI=mongodb://localhost:27017    # PowerShell: $env:MONGO_URI = "mongodb://localhost:27017"
+```
+
+Los datos se guardan entre una clase y otra. `docker compose stop` lo apaga; `docker compose down -v` lo borra con sus datos. Solo escucha en tu computador. Si no puedes usar Docker, cada encuentro explica cómo usar Atlas M0 o la contingencia.
+
+Para tu proyecto, `plantilla-proyecto/` trae su propio `compose.yaml` y un `.env.example`: cópialos a tu repositorio y no empiezas de cero.
 
 ¿No tienes Python instalado todavía? Puedes copiar el código en https://www.online-python.com mientras lo instalas.
 
