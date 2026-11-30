@@ -1,0 +1,15 @@
+{
+  "name": "Backend con Python · Python + MongoDB",
+  "dockerComposeFile": "compose.yaml",
+  "service": "app",
+  "runServices": ["app", "mongo"],
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "remoteEnv": { "MONGO_URI": "mongodb://localhost:27017" },
+  "postCreateCommand": "python -m pip install --user -q -r .devcontainer/requirements.txt && python .devcontainer/comprobar.py",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "charliermarsh.ruff"],
+      "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python", "python.testing.pytestEnabled": true }
+    }
+  }
+}

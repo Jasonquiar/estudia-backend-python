@@ -28,7 +28,7 @@ En macOS/Linux: `source .venv/bin/activate`. En PowerShell: `.venv\Scripts\Activ
 python -m pip install -r inventario_mongo/requirements.txt pytest
 ```
 
-## Tres maneras de tener MongoDB
+## Cuatro maneras de tener MongoDB
 
 **A · Docker (recomendada):**
 
@@ -42,6 +42,8 @@ export MONGO_URI=mongodb://localhost:27017        # PowerShell: $env:MONGO_URI =
 `docker compose stop` lo apaga y conserva los datos; `docker compose down -v` lo borra con sus datos. Es el mismo MongoDB para todos los encuentros.
 
 **B · Atlas M0 (gratis):** crea un clúster M0; en **Network Access** agrega tu dirección IP; en **Database Access** crea un usuario de base de datos con su clave; en **Connect → Drivers** copia la cadena y úsala como `MONGO_URI`. La cadena lleva tu clave: va solo en la variable de entorno, **nunca** en un archivo del repositorio.
+
+**Sin instalar nada · GitHub Codespaces:** abre https://codespaces.new/maikoldiaz/estudia-backend-python?quickstart=1 con tu cuenta de GitHub. En unos 2 minutos tienes VS Code en el navegador con Python, PyMongo y MongoDB 8 real; `MONGO_URI` ya está definida. Sáltate «Preparar el entorno» y empieza en el apartado 1. Detén el codespace al terminar.
 
 **C · Contingencia:** si nada conecta hoy, usa `contingencia/` y escribe en tu README que la persistencia es **simulada** (memoria, no MongoDB) y qué bloqueo encontraste.
 

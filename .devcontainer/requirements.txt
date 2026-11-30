@@ -1,0 +1,7 @@
+# Librerías de los encuentros (se instalan solas al crear el codespace)
+pymongo>=4.13
+mongoengine>=0.29
+pytest>=8
+pytest-cov
+ruff
+unidecode

@@ -15,6 +15,7 @@ encuentros/            Código de cada encuentro (demo y práctica)
   05-documentos-y-colecciones/
 plantilla-proyecto/    Punto de partida para tu repositorio (con compose.yaml y .env.example)
 compose.yaml           MongoDB del curso (docker compose up -d)
+.devcontainer/         Entorno listo para GitHub Codespaces (Python + MongoDB)
 .env.example           Variables de entorno de ejemplo (MONGO_URI)
 ```
 
@@ -40,7 +41,17 @@ export MONGO_URI=mongodb://localhost:27017    # PowerShell: $env:MONGO_URI = "mo
 
 Los datos se guardan entre una clase y otra. `docker compose stop` lo apaga; `docker compose down -v` lo borra con sus datos. Solo escucha en tu computador. Si no puedes usar Docker, cada encuentro explica cómo usar Atlas M0 o la contingencia.
 
-Para tu proyecto, `plantilla-proyecto/` trae su propio `compose.yaml` y un `.env.example`: cópialos a tu repositorio y no empiezas de cero.
+### Sin instalar nada: GitHub Codespaces
+
+Si no puedes instalar Docker o MongoDB, abre este repositorio en un **codespace**: VS Code en el navegador con Python 3.12, las librerías del curso y un MongoDB 8 real ya conectado (`MONGO_URI` ya está definida).
+
+1. Entra con tu cuenta de GitHub a https://codespaces.new/maikoldiaz/estudia-backend-python?quickstart=1 (o en este repositorio: **Code → Codespaces → Create codespace on main**).
+2. Espera unos 2 minutos. En la terminal debe aparecer `✔ MongoDB … listo en mongodb://localhost:27017`.
+3. Trabaja igual que en tu computador: `cd encuentros/05-documentos-y-colecciones/inventario_mongo` y `python semilla.py`. No hace falta crear el venv ni `docker compose up`.
+
+La cuenta gratuita trae unas 60 horas al mes en la máquina de 2 núcleos. **Detén el codespace al terminar** (Code → Codespaces → ⋯ → Stop codespace); se detiene solo tras 30 minutos sin uso. Tus datos se conservan mientras no lo borres.
+
+Para tu proyecto, `plantilla-proyecto/` trae su propio `compose.yaml`, un `.env.example` y su carpeta `.devcontainer/`: cópialos a tu repositorio y también puedes abrir el tuyo en un codespace, sin empezar de cero.
 
 ¿No tienes Python instalado todavía? Puedes copiar el código en https://www.online-python.com mientras lo instalas.
 

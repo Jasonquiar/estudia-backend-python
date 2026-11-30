@@ -24,6 +24,7 @@
 
 ```bash
 docker compose up -d          # MongoDB local (compose.yaml de esta carpeta)
+# o sin instalar nada: abre tu repositorio en un codespace (Code → Codespaces), usa .devcontainer/
 cp .env.example .env          # y ajusta MONGO_URI si usas Atlas
 # Comandos para instalar y ejecutar tu servicio (los completarás más adelante)
 ```
