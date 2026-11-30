@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Distribuidora La Montaña",
+    "phone": "+57 310 482 6071",
+    "city": "Medellín",
+    "contact": "Ricardo Gómez"
+  },
+  {
+    "name": "Café Alto de Andes",
+    "phone": "+57 320 715 3398",
+    "city": "Santa Elena",
+    "contact": "María López"
+  },
+  {
+    "name": "Agroempaques Oriente",
+    "phone": "+57 300 264 9185",
+    "city": "Rionegro",
+    "contact": "Jorge Ramírez"
+  },
+  {
+    "name": "Dulces del Valle",
+    "phone": "+57 315 839 4420",
+    "city": "Guarne",
+    "contact": "Sofía Vargas"
+  }
+]

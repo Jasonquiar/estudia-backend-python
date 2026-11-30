@@ -1,0 +1,22 @@
+# MongoDB del curso. Desde la raíz del repositorio:
+#   docker compose up -d      lo enciende (la primera vez descarga mongo:8)
+#   docker compose stop       lo apaga; los datos se conservan
+#   docker compose down -v    lo borra junto con sus datos
+# Conéctate con MONGO_URI=mongodb://localhost:27017
+services:
+  mongo:
+    image: mongo:8
+    container_name: mongo-curso
+    ports:
+      - "127.0.0.1:27017:27017"   # solo tu computador, no la red
+    volumes:
+      - mongo-datos:/data/db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mongo-datos:

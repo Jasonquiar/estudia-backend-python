@@ -1,0 +1,4 @@
+# Librerías de tu proyecto en el codespace (agrega aquí las que uses)
+pymongo>=4.13
+pytest>=8
+ruff

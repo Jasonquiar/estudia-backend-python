@@ -1,0 +1,74 @@
+[
+  {
+    "sku": "panela-1kg",
+    "nombre": "Panela de Barbosa 1 kg",
+    "existencias": 45,
+    "proveedor": "Distribuidora La Montaña"
+  },
+  {
+    "sku": "cafe-andes-500g",
+    "nombre": "Café de Andes Tostado 500g",
+    "existencias": 12,
+    "proveedor": "Café Alto de Andes"
+  },
+  {
+    "sku": "arepa-paquete-10",
+    "nombre": "Arepas de Maíz Artesanales (Paquete 10)",
+    "existencias": 58,
+    "proveedor": "Agroempaques Oriente"
+  },
+  {
+    "sku": "aguacate-jerico-2kg",
+    "nombre": "Aguacate Hass de Jericó (2 kg)",
+    "existencias": 3,
+    "proveedor": "Agroempaques Oriente"
+  },
+  {
+    "sku": "bocadillo-veleno-250g",
+    "nombre": "Bocadillo Veleño Clásico 250g",
+    "existencias": 29,
+    "proveedor": "Dulces del Valle"
+  },
+  {
+    "sku": "cafe-colombiano-200g",
+    "nombre": "Café Colombiano Premium 200g",
+    "existencias": 5,
+    "proveedor": "Café Alto de Andes"
+  },
+  {
+    "sku": "panela-500g",
+    "nombre": "Panela en Bloques 500g",
+    "existencias": 31,
+    "proveedor": "Distribuidora La Montaña"
+  },
+  {
+    "sku": "arepa-pequena-100g",
+    "nombre": "Arepas Mini para Desayuno (100g)",
+    "existencias": 1,
+    "proveedor": "Agroempaques Oriente"
+  },
+  {
+    "sku": "aguacate-mini-caja",
+    "nombre": "Aguacates Frescos (Caja Pequeña)",
+    "existencias": 18,
+    "proveedor": "Agroempaques Oriente"
+  },
+  {
+    "sku": "bocadillo-mango-300g",
+    "nombre": "Bocadillo de Mango 300g",
+    "existencias": 4,
+    "proveedor": "Dulces del Valle"
+  },
+  {
+    "sku": "cafe-blend-1kg",
+    "nombre": "Mezcla de Café de Oriente 1 kg",
+    "existencias": 38,
+    "proveedor": "Café Alto de Andes"
+  },
+  {
+    "sku": "panela-muestra-100g",
+    "nombre": "Muestra de Panela 100g",
+    "existencias": 55,
+    "proveedor": "Distribuidora La Montaña"
+  }
+]
