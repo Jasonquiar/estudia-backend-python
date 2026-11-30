@@ -103,7 +103,7 @@ cd ..
 python relacional/comparacion.py     # el mismo dato en tablas
 ```
 
-Predice la tabla antes de ejecutar. Completa `rename_C` y elige una variante con su motivo.
+Antes de ejecutar, predice: ¿qué variante necesita dos lecturas? ¿en cuál cambiar el piso modifica 40 documentos? En C, si solo renombras la sala, ¿qué nombre ve la reserva? Completa `rename_C` y elige una variante con su motivo.
 
 ## 6. Si MongoDB no conecta
 
