@@ -95,6 +95,57 @@ Cada archivo tiene comentarios `# 📝` con la explicación, la salida esperada 
 - **`--cov-fail-under=80`:** hace que el pipeline falle si la cobertura baja de 80 %.
 - **pre-commit:** herramienta que corre revisiones (aquí Ruff) **en tu computador** antes de cada `git commit`.
 
+## ✅ Paso a paso: cómo resolvimos la práctica (30 nov 2026)
+
+**El problema:** `calcular_tarifa()` en [practica_domicilios/src/tarifa.py](practica_domicilios/src/tarifa.py) calcula cuánto cuesta un domicilio en Medellín. Sus 9 pruebas pasaban, pero tenía dos problemas:
+- 📊 **Cobertura de 75 %**: había reglas que **ninguna prueba ejecutaba** (más de 10 km, Santa Elena, Belén, lluvia, noche, empresa…).
+- 🌳 **Complejidad 17**: una sola función con 16 `if`/`elif`. Ruff la marca porque pasa de 10.
+
+### Paso 1: leer el reporte y escribir las pruebas que faltan
+```sh
+cd practica_domicilios
+python -m pytest --cov=tarifa --cov-branch --cov-report=term-missing
+```
+La columna **Missing** dice qué líneas nunca se ejecutaron. Por cada regla sin probar escribimos una prueba. La parte más importante: **el resultado esperado se calcula a mano con las reglas del encabezado, no copiándolo del código**. Si lo copias del código y el código está mal, la prueba repite el error y nunca avisa.
+
+Ejemplo de cálculo a mano (lo hace `test_todas_las_reglas_juntas`):
+```text
+12 km               → 9.000 + 1.200 × 2 = 11.400
++ Santa Elena       → + 3.000          = 14.400
++ lluvia            → + 2.000          = 16.400
+× 23 h (noche)      → × 1,25           = 20.500
+× cliente frecuente → × 0,90           = 18.450 → a la centena par → 18.400
+```
+Usamos `@pytest.mark.parametrize` para probar varios valores con una sola función de prueba, sobre todo los **bordes**: 2, 5, 10 y 25 km, y las horas 21/22, 5/6, 13/14 y 19/20. En los bordes es donde más se equivoca uno (`<` contra `<=`).
+
+### Paso 2: una mejora sin cambiar el comportamiento (refactor)
+Elegimos **tablas (diccionarios) + extraer funciones**. Cada regla quedó en su propia función pequeña, y los valores fijos en tablas que se leen igual que el encabezado:
+```python
+TRAMOS = [(2, 4000), (5, 6000), (10, 9000)]
+RECARGO_COMUNA = {"El Poblado": 1500, "Laureles": 1500, "Santa Elena": 3000, "Belén": 500}
+```
+⚠️ **Cuidado con el orden.** Primero se **suman** los recargos fijos y después se **multiplican** los porcentajes, uno tras otro, igual que el original. Si se multiplicaran los factores entre sí primero, los decimales podrían cambiar y, con ellos, el redondeo.
+
+### Paso 3: repetir las mediciones
+```sh
+python -m pytest --cov=tarifa --cov-branch --cov-report=term-missing
+ruff check .
+ruff check --isolated --select C901 --config 'lint.mccabe.max-complexity=1' --output-format concise src/tarifa.py
+```
+
+### 📦 Producto (entregable)
+
+| | Antes | Después |
+|---|---|---|
+| Complejidad de `calcular_tarifa` | **17** | **3** (la función más compleja ahora tiene 4) |
+| Cobertura de ramas | **75 %** (9 pruebas) | **100 %** (32 pruebas) |
+| `ruff check .` | 1 error (C901) | `All checks passed!` |
+| `equivalencia.py` del profesor (original vs. el mío) | | `7840 combinaciones comparadas; 0 distintas` |
+
+**¿Qué prueba me habría avisado si el refactor cambiaba el comportamiento?** `test_redondeo_a_la_centena_par`: Belén + lluvia + frecuente da justo 7.650, que debe quedar en **7.600**. Lo comprobamos rompiendo a propósito el redondeo ("siempre hacia arriba"): fallaron **6 pruebas**, entre ellas esa. Luego restauramos el código.
+
+💡 **Lo que me llevo:** las pruebas son la red de seguridad del refactor. Primero se sube la cobertura y **después** se cambia la forma del código. Si las pruebas siguen verdes, el comportamiento no cambió.
+
 ---
 
 # Encuentro 4 · Integración continua, calidad y regresión

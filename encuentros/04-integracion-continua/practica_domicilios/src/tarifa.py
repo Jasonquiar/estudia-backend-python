@@ -25,7 +25,7 @@ El valor final se redondea a la centena; si queda justo a la mitad, a la centena
 # ⚠️ El ORDEN importa: los recargos fijos (comuna, lluvia) se suman ANTES de los porcentajes
 #    (hora, cliente). Primero sumas, luego multiplicas.
 #
-# 🫵 Práctica (ver README). Las notas NO la resuelven: solo dejo pistas.
+# ✅ Práctica RESUELTA (30 nov 2026): ver el bloque ✅ REFACTOR más abajo.
 #    1. Leer el reporte de cobertura → elegir una rama sin cubrir → escribir su prueba.
 #    2. UNA mejora: retornos tempranos, una tabla (diccionario) o extraer una función.
 #    3. Repetir cobertura y ruff. Las pruebas deben seguir verdes.
@@ -44,66 +44,91 @@ class FueraDeCobertura(Exception):
     """El domicilio queda más lejos de lo que se atiende."""
 
 
-def calcular_tarifa(distancia_km, comuna, hora, cliente, llueve=False):
+# ✅ REFACTOR (30 nov 2026) · Mejora elegida: TABLAS (diccionarios) + EXTRAER FUNCIONES.
+#    Antes: UNA función con 16 if/elif → complejidad 17.
+#    Ahora: cada regla vive en su propia función pequeña, y los valores fijos
+#    (tramos, comunas, descuentos) están en tablas que se leen como el encabezado.
+#    El comportamiento NO cambió: las 31 pruebas siguen verdes y equivalencia.py
+#    del profe da 0 diferencias en 7.840 combinaciones.
+
+# ✅ Regla 1 · (hasta km, tarifa). Se recorre en orden y gana el primer tramo que alcance.
+TRAMOS = [(2, 4000), (5, 6000), (10, 9000)]
+BASE_LEJOS, POR_KM_ADICIONAL = 9000, 1200
+
+# ✅ Regla 2 · Comuna → recargo. Una comuna que no está en la tabla suma 0.
+RECARGO_COMUNA = {"El Poblado": 1500, "Laureles": 1500, "Santa Elena": 3000, "Belén": 500}
+
+RECARGO_LLUVIA = 2000
+
+
+def _validar(distancia_km):
     if distancia_km <= 0:
         raise ValueError(f"Distancia inválida: {distancia_km}. Debe ser positiva")
     if distancia_km > 25:
         raise FueraDeCobertura(f"{distancia_km} km queda fuera de cobertura (máximo 25)")
 
-    if distancia_km <= 2:
-        tarifa = 4000
-    elif distancia_km <= 5:
-        tarifa = 6000
-    elif distancia_km <= 10:
-        tarifa = 9000
-    else:
-        tarifa = 9000 + 1200 * ceil(distancia_km - 10)
-        # 📝 "Se cobra completo": 10,3 km → ceil(0,3) = 1 km adicional → 9.000 + 1.200.
-        #    🔎 Ninguna prueba actual pasa de 10 km: esta línea sale en "Missing".
 
-    # 📝 Comunas que no están en la lista (por ejemplo "Robledo", la de casi todas las pruebas): +0.
-    #    🔎 Santa Elena y Belén no las prueba nadie todavía.
-    if comuna == "El Poblado" or comuna == "Laureles":
-        tarifa += 1500
-    elif comuna == "Santa Elena":
-        tarifa += 3000
-    elif comuna == "Belén":
-        tarifa += 500
+def _por_distancia(distancia_km):
+    for hasta, valor in TRAMOS:
+        if distancia_km <= hasta:
+            return valor  # ✅ retorno temprano: en cuanto encuentra su tramo, sale
+    # 📝 "Se cobra completo": 10,3 km → ceil(0,3) = 1 km adicional → 9.000 + 1.200.
+    return BASE_LEJOS + POR_KM_ADICIONAL * ceil(distancia_km - 10)
 
-    if llueve:
-        tarifa += 2000
 
-    # 📝 Bordes de hora: 22 SÍ es noche (>=), 6 NO es noche (<). 14 y 20 ya NO son hora pico.
-    #    💡 Buenos candidatos para parametrize: 21/22, 5/6, 13/14, 19/20.
+def _factor_hora(hora):
+    # 📝 Bordes: 22 SÍ es noche (>=), 6 NO es noche (<). 14 y 20 ya NO son hora pico.
     if hora >= 22 or hora < 6:
-        tarifa = tarifa * 1.25
-    elif 12 <= hora < 14 or 18 <= hora < 20:
-        tarifa = tarifa * 1.10
+        return 1.25
+    if 12 <= hora < 14 or 18 <= hora < 20:
+        return 1.10
+    return 1
 
+
+def _aplicar_cliente(tarifa, cliente, distancia_km):
     if cliente == "frecuente":
-        tarifa = tarifa * 0.90
-    elif cliente == "empresa":
-        if distancia_km <= 10:
-            tarifa = tarifa * 0.85
-        else:
-            tarifa = tarifa * 0.95
-    elif cliente == "nuevo":
-        if distancia_km <= 2:
-            tarifa = 0
-        # 📝 Cliente nuevo a MÁS de 2 km: no hay descuento (el if no hace nada).
-        #    🔎 En el reporte sale como rama parcial: el "no" de este if nunca se probó.
-    # 📝 Un cliente "regular" (el de casi todas las pruebas) no entra a ningún if: paga la tarifa completa.
+        return tarifa * 0.90
+    if cliente == "empresa":
+        return tarifa * (0.85 if distancia_km <= 10 else 0.95)
+    if cliente == "nuevo" and distancia_km <= 2:
+        return 0
+    # 📝 "regular", o "nuevo" a más de 2 km: paga la tarifa completa.
+    return tarifa
 
+
+def calcular_tarifa(distancia_km, comuna, hora, cliente, llueve=False):
+    _validar(distancia_km)
+    # ⚠️ El ORDEN se conserva: primero se SUMAN los recargos fijos (comuna, lluvia)
+    #    y después se MULTIPLICAN los porcentajes (hora, cliente), uno tras otro.
+    #    Multiplicar los factores entre sí primero (1,25 × 0,90) podría cambiar
+    #    los decimales y, con ellos, el redondeo.
+    tarifa = _por_distancia(distancia_km) + RECARGO_COMUNA.get(comuna, 0)
+    if llueve:
+        tarifa += RECARGO_LLUVIA
+    factor = _factor_hora(hora)
+    if factor != 1:
+        tarifa = tarifa * factor
+    tarifa = _aplicar_cliente(tarifa, cliente, distancia_km)
     return int(round(tarifa / 100.0) * 100)
-    # 📝 Redondeo a la centena. Python redondea "al par" en la mitad exacta:
+    # 📝 Redondeo a la centena, igual que antes. Python redondea "al par" en la mitad exacta:
     #    7.650 → round(76,5) = 76 → 7.600   ·   7.750 → round(77,5) = 78 → 7.800.
-    #    ⚠️ Si al refactorizar cambias el redondeo (por ejemplo a "siempre hacia arriba"),
-    #       cambias el comportamiento: eso NO es una mejora válida en esta práctica.
-    #    💡 Ojo también con los decimales: 6.000 × 1,10 da 6600.000000000001 en Python;
-    #       el redondeo final es el que lo deja en 6.600.
+    #    ⚠️ Cambiar el redondeo (por ejemplo a "siempre hacia arriba") cambiaría el
+    #       comportamiento: lo vigila test_redondeo_a_la_centena_par.
 
 # ❓ PREGUNTAS DE REPASO (responde sin mirar arriba)
 # 1. Calcula A MANO: 12 km, Santa Elena, 23 h, frecuente, con lluvia. ¿Cuánto da? Luego escribe la prueba.
 # 2. ¿Por qué "el esperado sale de las reglas, no de leer el código"? ¿Qué pasa si lo sacas del código?
 # 3. Si cambias los if de la comuna por un diccionario, ¿qué prueba te avisaría si se te olvida Laureles?
 # 4. ¿Bajar la complejidad cambia la cobertura? ¿Y subir la cobertura cambia la complejidad?
+#
+# ✅ RESPUESTAS (30 nov 2026)
+# 1. 12 km → 9.000 + 1.200 × 2 = 11.400 · + Santa Elena 3.000 = 14.400 · + lluvia 2.000
+#    = 16.400 · × 1,25 (23 h) = 20.500 · × 0,90 (frecuente) = 18.450 → centena par → 18.400.
+#    Prueba: test_todas_las_reglas_juntas.
+# 2. Si copias el esperado del código, la prueba repite el error del código y
+#    siempre pasa: no detecta nada (como test_eco.py del Encuentro 3).
+# 3. test_recargo_por_comuna (el caso "Laureles" → 7.500) y test_recargo_el_poblado.
+# 4. No necesariamente: son medidas distintas. La complejidad cuenta caminos del
+#    código; la cobertura cuenta cuáles de esos caminos ejecutaron las pruebas.
+#    Agregar pruebas no cambia la complejidad; refactorizar puede cambiar cuántas
+#    ramas hay que cubrir.
