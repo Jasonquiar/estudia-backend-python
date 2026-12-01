@@ -25,8 +25,8 @@ Paso 3: ANTES de ejecutar, escribe qué esperas que imprima. Después compara.
    ⬅️ Viene de inventario_v2.py (Producto + MovimientoInvalido = el modelo a copiar).
    ➡️ Lleva al Encuentro 2: "dónde vive la regla" (¿función o método de clase?).
 
-⚠️ OJO: reservar() todavía NO está completo (solo tiene `pass`), por eso hoy
-   acepta TODO. Las notas no lo resuelven: la práctica es mía.
+✅ RESUELTO (30 nov 2026): reservar() ya valida el dato, la regla de cruce y
+   guarda la reserva. Agregué el reto C (21–20) a las solicitudes.
 """
 
 
@@ -57,9 +57,23 @@ class Sala:
         #          B (18–20) ocupa la hora 18–19 del coro → ¿se cruzan?
         #    3) Solo si pasó ambos controles → append a self.reservas y return.
         #    👮 La regla debe vivir AQUÍ, no en el for de abajo.
-        pass
-        # 📝 `pass` = "no hagas nada". La función devuelve None sin lanzar error,
-        #    así que el try de abajo SIEMPRE cree que salió bien.
+        # ✅ RESUELTO (30 nov 2026) — antes aquí había un `pass` que aceptaba TODO.
+        # TODO 1 · el DATO primero: una reserva debe durar al menos 1 hora.
+        if inicio >= fin:
+            raise ValueError(f"horario inválido: {inicio}-{fin} (el inicio debe ser antes del fin)")
+        # TODO 2 · la REGLA: dos intervalos se cruzan si cada uno empieza
+        #    ANTES de que el otro termine. Con "<" (no "<="), tocarse no es cruzarse:
+        #    19–20 vs 18–19 → 19 < 19 es False → no chocan ✅
+        #    18–20 vs 18–19 → 18 < 19 y 18 < 20 → chocan ❌
+        for otro_inicio, otro_fin, otro_responsable in self.reservas:
+            if inicio < otro_fin and otro_inicio < fin:
+                raise ReservaRechazada(
+                    f"se cruza con {otro_responsable} ({otro_inicio}-{otro_fin})"
+                )
+        # TODO 3 · pasó los dos controles → se guarda y se devuelve.
+        reserva = (inicio, fin, responsable)
+        self.reservas.append(reserva)
+        return reserva
 
 
 if __name__ == "__main__":
@@ -70,6 +84,7 @@ if __name__ == "__main__":
     solicitudes = [
         (19, 20, "Banda Los del Barrio"),   # caso A
         (18, 20, "Dúo Acústico La Ceiba"),    # caso B
+        (21, 20, "Grupo de Teatro El Telón"),  # reto C  ✅ agregado
     ]
     # 📝 Mi tabla del Paso 1 (entrada · esperado · motivo):
     #    A) 19–20 · ✅ ACEPTA   · empieza justo cuando el coro termina, no se cruzan.
@@ -79,9 +94,11 @@ if __name__ == "__main__":
         try:
             sala.reservar(inicio, fin, responsable)
             print(f"ACEPTADA  {responsable}: {inicio}-{fin}")
-            # 📝 → HOY (con `pass`) salen las DOS como aceptadas:
+            # 📝 ANTES (con `pass`) salían las DOS como aceptadas, incluso B ⚠️.
+            # ✅ AHORA (resuelto) imprime:
             # 📝 → ACEPTADA  Banda Los del Barrio: 19-20
-            # 📝 → ACEPTADA  Dúo Acústico La Ceiba: 18-20   ⚠️ ¡debería rechazarse!
+            # 📝 → RECHAZADA Dúo Acústico La Ceiba (regla): se cruza con Coro Voces del Barrio (18-19)
+            # 📝 → RECHAZADA Grupo de Teatro El Telón (dato inválido): horario inválido: 21-20 (...)
         except ReservaRechazada as error:
             print(f"RECHAZADA {responsable} (regla): {error}")
             # 📝 → Cuando complete reservar(), el caso B debería salir por aquí.
@@ -95,3 +112,14 @@ if __name__ == "__main__":
 # 3. ¿Por qué 19–20 NO choca con 18–19? Escribe la condición de "se cruzan" con
 #    palabras antes de escribirla en Python.
 # 4. ¿Qué control va primero en reservar(): el del dato o el de la regla? ¿Por qué?
+#
+# ✅ RESPUESTAS (30 nov 2026)
+# 1. Porque reservar() solo tenía `pass`: no lanzaba ninguna excepción, y el try
+#    interpreta "sin excepción" como "aceptada".
+# 2. Por DATO inválido (ValueError): 21–20 no es un horario posible, termina antes
+#    de empezar. Ni siquiera hace falta mirar la agenda para rechazarlo.
+# 3. "Se cruzan si cada una empieza antes de que la otra termine":
+#    inicio < otro_fin and otro_inicio < fin. 19–20 empieza exactamente cuando
+#    18–19 termina (19 < 19 es False): se TOCAN pero no se CRUZAN.
+# 4. Primero el dato: con un dato inválido la regla no tiene sentido (¿cómo
+#    comparo cruces de un horario que no existe?) y el mensaje dice la causa real.
