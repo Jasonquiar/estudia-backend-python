@@ -49,6 +49,38 @@ Cada archivo `.py` tiene comentarios `# 📝` con la explicación, la salida esp
 - **Excepción (`raise`):** la forma en que Python dice "me detengo, esto no se puede". Se atrapa con `try / except`.
 - **Entidad:** una clase que guarda sus datos *y* las reglas que los protegen (ej.: `Producto`, `Sala`).
 
+## ✅ Paso a paso: cómo resolvimos la práctica (30 nov 2026)
+
+**El problema:** una sala de ensayo ya tiene una reserva de **18 a 19** (el coro). Llegan dos solicitudes nuevas y el programa debe decidir si las acepta o las rechaza. Al principio la función `reservar()` solo tenía `pass` ("no hagas nada"), así que **aceptaba todo**, incluso lo que chocaba.
+
+**Paso 1: pensar antes de programar.** Escribimos para cada caso la entrada, el resultado esperado y el motivo:
+
+| Caso | Entrada | ¿Qué esperamos? | ¿Por qué? |
+|---|---|---|---|
+| A | 19 a 20 | ✅ Acepta | Empieza justo cuando el coro termina: se **tocan**, no se **cruzan** |
+| B | 18 a 20 | ❌ Rechaza (regla) | La hora 18–19 ya es del coro |
+| C (reto) | 21 a 20 | ❌ Rechaza (dato) | Termina antes de empezar: ese horario no existe |
+
+**Paso 2: completar `reservar()` en tres controles, en este orden** ([reservas_practica.py](reservas_practica.py)):
+
+1. **Primero el dato.** Si `inicio >= fin`, el horario no tiene sentido y se lanza `ValueError`. Va primero porque no tiene sentido buscar cruces de un horario que no existe.
+2. **Después la regla de negocio.** Se recorre la agenda y se pregunta si las dos reservas se cruzan. Dos intervalos se cruzan cuando **cada uno empieza antes de que el otro termine**:
+   ```python
+   if inicio < otro_fin and otro_inicio < fin:
+       raise ReservaRechazada(...)
+   ```
+   Se usa `<` y no `<=` para que "tocarse" (19 = 19) no cuente como cruce.
+3. **Si pasó los dos controles**, se guarda la reserva en la lista y se devuelve.
+
+**Paso 3: ejecutar y comparar con lo que esperábamos.**
+```text
+ACEPTADA  Banda Los del Barrio: 19-20
+RECHAZADA Dúo Acústico La Ceiba (regla): se cruza con Coro Voces del Barrio (18-19)
+RECHAZADA Grupo de Teatro El Telón (dato inválido): horario inválido: 21-20 (el inicio debe ser antes del fin)
+```
+
+💡 **Lo que me llevo:** un servicio distingue dos tipos de "no": el **dato inválido** (`ValueError`: la pregunta está mal hecha) y la **regla de negocio** (`ReservaRechazada`: la pregunta está bien, pero el negocio no lo permite).
+
 ---
 
 # Encuentro 1 · Reglas de un servicio

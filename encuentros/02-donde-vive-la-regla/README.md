@@ -53,6 +53,44 @@ Cada archivo `.py` tiene comentarios `# 📝` con la explicación, la salida esp
 - **Composición:** un objeto *tiene* otro objeto adentro y le delega trabajo.
 - **Contrato:** lo que quien usa una clase espera que haga. Las clases hijas no deberían romperlo.
 
+## ✅ Paso a paso: cómo resolvimos la práctica (30 nov 2026)
+
+**El problema:** un taller tiene una regla, *nunca más inscritos que cupos*. `inscribir()` la respetaba, pero el cupo era un atributo normal: cualquiera podía escribir `guitarra.cupo = 1` con 3 personas inscritas y Python lo aceptaba. La regla tenía un **hueco**.
+
+**Paso 1: predecir.** Antes de ejecutar escribimos qué imprimiría cada inscripción: Valentina, Samuel y Luisa entran; la segunda Valentina se rechaza por **repetida**; Andrés se rechaza por **falta de cupo**.
+
+**Paso 2: tapar el hueco con `@property`** ([taller_practica.py](taller_practica.py)). Una `@property` es como poner un **portero** frente a un atributo: cada vez que alguien escribe `guitarra.cupo = X`, en realidad se ejecuta una función (el *setter*) que revisa antes de guardar.
+```python
+@cupo.setter
+def cupo(self, valor):
+    if valor < len(self.inscritos):   # ¿alcanza para los que ya están?
+        raise InscripcionRechazada(...)
+    self._cupo = valor                # el valor real se guarda en _cupo
+```
+⚠️ **El orden en `__init__` importa.** `self.cupo = cupo` ahora llama al setter, y el setter mira `self.inscritos`. Por eso hay que crear primero `self.inscritos = []` y **después** asignar el cupo. Al revés da `AttributeError`.
+
+Resultado: `guitarra.cupo = 5` se acepta, y `guitarra.cupo = 1` ahora se rechaza:
+```text
+Cupo ampliado: Taller('Guitarra básica', cupo=5, inscritos=3)
+RECHAZADO: no se puede dejar 1 cupos con 3 inscritos
+```
+
+**Paso 3: ¿clase o función?** ([taller_funcion.py](taller_funcion.py))
+
+| | Función + diccionario | Clase + `@property` |
+|---|---|---|
+| Gana | Más simple y corta | La regla **viaja con el dato** |
+| Pierde | Cualquiera escribe `guitarra["cupo"] = 1` y nadie lo impide | Más código y más conceptos |
+
+Conclusión: **protege mejor la clase**; **es más simple la función**. Si hay un estado que cambia y una regla que lo protege, elijo clase.
+
+**Reto: lista de espera.** La resolví con **composición**: `TallerConEspera` *tiene* un `Taller` adentro, no *es* un `Taller`. Así `Taller.inscribir()` sigue rechazando cuando no hay cupo, como siempre lo prometió. Si heredara (la versión del profesor en `solucion/`), `inscribir()` dejaría de rechazar y devolvería `0`, y quien ya lo usaba creería que la persona quedó inscrita.
+```text
+Mateo: inscrita (quedan 0)
+Sara: en lista de espera (puesto 1)
+Tomás: en lista de espera (puesto 2)
+```
+
 ---
 
 # Encuentro 2 · ¿Dónde vive la regla?
