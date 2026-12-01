@@ -10,7 +10,7 @@
    - side_effect  = "cuando te llamen, HAZ esto". Si le das una excepción,
      el mock la LANZA (finge que el proveedor se cayó).
 
-⚠️ OJO: las notas no la resuelven: la práctica es mía. Solo dejo pistas.
+✅ RESUELTO (30 nov 2026): side_effect=TimeoutError y se comprueba "pendiente".
 
 ▶️ python -m pytest test_proveedor_cae.py -v
    Ahora: FAILED (Failed: Completa esta prueba). Cuando la escribas: PASSED.
@@ -28,8 +28,12 @@ def test_proveedor_cae():
     #    (Si tuviera 10, nunca llamaría y la prueba no probaría la caída.)
     # 1. Haz que proveedor.pedir falle con TimeoutError (side_effect).
     # 2. Comprueba que revisar(panela) devuelve "pendiente".
-    pytest.fail("Completa esta prueba")
-    # 📝 Borra el pytest.fail cuando escribas tus líneas.
+    # ✅ 1. side_effect con una excepción → el mock la LANZA al ser llamado.
+    proveedor.pedir.side_effect = TimeoutError("el proveedor no responde")
+    # ✅ 2. El servicio no se cae: devuelve "pendiente".
+    assert Reabastecimiento(proveedor).revisar(panela) == "pendiente"
+    # ✅ Extra: el proveedor SÍ fue llamado (si no, la prueba no probó la caída).
+    proveedor.pedir.assert_called_once_with("panela-1kg", 12)
     #
     # 📝 Pistas (no es la solución):
     #    - Mira test_pide_con_poco_stock: allá se configura proveedor.pedir.return_value.

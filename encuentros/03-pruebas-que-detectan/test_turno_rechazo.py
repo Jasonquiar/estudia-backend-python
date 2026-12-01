@@ -5,7 +5,7 @@
    🫵 Tu turno. Probar OTRA regla del Producto: no puede NACER con existencias
    negativas. Esta regla vive en el setter (ver producto.py), y se activa en __init__.
 
-⚠️ OJO: las notas no la resuelven: la práctica es mía. Solo dejo pistas.
+✅ RESUELTO (30 nov 2026): la prueba crea el producto con -1 DENTRO del with.
 
 ▶️ python -m pytest test_turno_rechazo.py -v
    Ahora: FAILED (Failed: Escribe esta prueba). Cuando la escribas: PASSED.
@@ -17,8 +17,11 @@ from producto import MovimientoInvalido, Producto
 def test_existencias_negativas():
     # Un producto no puede nacer con existencias negativas.
     # Prepara el caso, actúa y afirma el rechazo con pytest.raises(..., match=...).
-    pytest.fail("Escribe esta prueba")
-    # 📝 pytest.fail(...) hace fallar la prueba a propósito. Bórralo cuando escribas la tuya.
+    # ✅ Act + Assert juntos: crear el producto ES la acción que debe fallar.
+    with pytest.raises(MovimientoInvalido, match="Existencias inválidas"):
+        Producto("panela-1kg", "Panela de Barbosa 1 kg", -1)
+    # ✅ Verifiqué que DETECTA: comentando el if del setter, la prueba falla
+    #    ("DID NOT RAISE"); restaurado, vuelve a pasar.
     #
     # 📝 Pistas (no es la solución):
     #    - Copia el patrón de test_salida_rechazada en test_producto.py.

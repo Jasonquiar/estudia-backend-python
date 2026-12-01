@@ -83,6 +83,47 @@ La omitida (`skipped`) es `test_proveedor_real`: necesita internet y un proveedo
 - **Prueba de integración:** prueba contra el servicio real. Comprueba el contrato de verdad, pero es lenta y depende de la red.
 - **Mutante:** copia del código con un error pequeño puesto a propósito. **Muere** si alguna prueba falla; **sobrevive** si todas pasan.
 
+## ✅ Paso a paso: cómo resolvimos los ejercicios (30 nov 2026)
+
+**Idea base:** una prueba es un pequeño programa que revisa a otro. Casi todas siguen tres pasos: **preparar** (crear los objetos), **actuar** (llamar la función) y **afirmar** (`assert`: comprobar el resultado). Para probar que algo **falla bien** se usa `with pytest.raises(Error, match="texto")`: la prueba pasa solo si adentro se lanza ese error con ese mensaje.
+
+### 🫵 Tu turno 1: un producto no nace con existencias negativas ([test_turno_rechazo.py](test_turno_rechazo.py))
+Aquí la acción que debe fallar es **crear** el producto, así que la creación va dentro del `with`:
+```python
+with pytest.raises(MovimientoInvalido, match="Existencias inválidas"):
+    Producto("panela-1kg", "Panela de Barbosa 1 kg", -1)
+```
+Para confirmar que la prueba **detecta**, comentamos el `if` del setter en `producto.py`: la prueba falló ("DID NOT RAISE"). Luego lo restauramos.
+
+### 🫵 Tu turno 2: ¿cuántas veces se abre la caja? ([test_caja.py](test_caja.py))
+**4 veces**: una por cada prueba que **pide** la fixture `panela` como parámetro. `test_alerta_con_dos` no la pide, así que no abre caja.
+
+### 🫵 Tu turno 3: el proveedor se cae ([test_proveedor_cae.py](test_proveedor_cae.py))
+No podemos apagar internet en una prueba, así que usamos un **Mock**: un "actor" que reemplaza al proveedor. Con `side_effect` le decimos que, cuando lo llamen, **lance** un error:
+```python
+proveedor.pedir.side_effect = TimeoutError("el proveedor no responde")
+assert Reabastecimiento(proveedor).revisar(panela) == "pendiente"
+proveedor.pedir.assert_called_once_with("panela-1kg", 12)  # sí intentó llamarlo
+```
+
+### 🫵 Práctica: talleres y cazador de mutantes ([test_taller_practica.py](test_taller_practica.py))
+1. **Dos pruebas**: una inscripción válida (con cupo 2, al inscribir a 1 quedan **1**) y una rechazada (se llena con 2 personas y la tercera recibe `InscripcionRechazada`; después se revisa que siguen siendo 2).
+2. **Cazar mutantes.** Un *mutante* es una copia del Taller con un error escondido a propósito. Si alguna prueba falla contra el mutante, el mutante **muere**: tus pruebas detectaron el error. Si todas pasan, el mutante **sobrevive**: ese error pasaría sin que nadie lo note.
+   ```text
+   mutante_1: MUERE · mutante_2: SOBREVIVE · mutante_3: SOBREVIVE
+   ```
+   **2 sobrevivieron al principio.**
+3. **Matar a los sobrevivientes** con una prueba por cada regla que nadie vigilaba:
+   - `mutante_2` no rechaza a una persona repetida → lo mata `test_inscripcion_repetida`.
+   - `mutante_3` deja bajar el cupo por debajo de los inscritos → lo mata `test_no_bajar_cupo_bajo_inscritos`.
+   ```text
+   mutante_1: MUERE · mutante_2: MUERE · mutante_3: MUERE
+   ```
+
+**Estado final** con `python -m pytest`: `30 passed, 1 failed, 1 skipped`. La que falla es `test_orden.py::test_inventario_inicial`, **a propósito**: es la demostración de dos pruebas que comparten el mismo objeto (`scope="module"`). Las soluciones del profesor (`python -m pytest solucion/`) dan `8 passed`.
+
+💡 **Lo que me llevo:** que las pruebas pasen no basta; tienen que **detectar**. Un mutante que sobrevive señala una regla que ninguna prueba vigila.
+
 ---
 
 # Encuentro 3 · Pruebas que detectan
