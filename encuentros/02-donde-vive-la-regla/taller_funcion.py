@@ -65,3 +65,18 @@ print("Cupo reducido:", guitarra)
 #    ¿Pasaría lo mismo con una excepción?
 # 3. ¿Por qué aquí no se puede tapar el hueco de guitarra["cupo"] = 1 con @property?
 # 4. Para tu proyecto, ¿elegirías clase o función? Da una razón.
+#
+# ✅ RESPUESTAS (30 nov 2026)
+# 1. Aquí devuelve una tupla (True/False, mensaje). En la clase devolvía los cupos
+#    que quedan y, si rechazaba, lanzaba InscripcionRechazada.
+# 2. El rechazo pasa en silencio: el programa sigue como si nada. Con una
+#    excepción no: si nadie la atrapa, el programa se detiene y lo notas.
+# 3. @property solo existe en clases: controla el acceso a un ATRIBUTO de un
+#    objeto. Un diccionario no tiene atributos con portero; cualquier llave se
+#    escribe directo.
+# 4. Paso 3 · ¿Qué gana y qué pierde cada versión?
+#    Función: gana simplicidad (menos código y conceptos); pierde protección.
+#    Clase: gana protección (la regla viaja con el dato y la @property tapa el
+#    hueco del cupo); pierde simplicidad.
+#    → Protege mejor la regla: la CLASE. Más simple: la FUNCIÓN.
+#    → Para un proyecto con estado que cambia y una regla que lo protege, elijo clase.
