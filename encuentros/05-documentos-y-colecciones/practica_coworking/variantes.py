@@ -20,7 +20,9 @@ class Store:
 
     def find_one(self, collection, path, value):
         self.reads += 1
-        return next((d for d in self.data[collection] if self._get(d, path) == value), None)
+        return next(
+            (d for d in self.data[collection] if self._get(d, path) == value), None
+        )
 
     def update_many(self, collection, path, value, changes):
         """Cambia los campos de `changes` en todos los documentos donde `path` vale `value`. Devuelve cuántos tocó."""
@@ -42,21 +44,43 @@ class Store:
         self.docs_written = 0
 
 
-MEMBERS = ["Valentina Ríos", "Camilo Posada", "Daniela Ospina", "Sebastián Giraldo", "Laura Mejía"]
-ROOM = {"id": 3, "name": "Sala Alpujarra", "floor": 2, "capacity": 6, "hourly_price": 45000}
+MEMBERS = [
+    "Valentina Ríos",
+    "Camilo Posada",
+    "Daniela Ospina",
+    "Sebastián Giraldo",
+    "Laura Mejía",
+]
+ROOM = {
+    "id": 3,
+    "name": "Sala Alpujarra",
+    "floor": 2,
+    "capacity": 6,
+    "hourly_price": 45000,
+}
 
 
 def build(variant):
     store = Store()
     store.insert("rooms", dict(ROOM))
     for i in range(40):
-        booking = {"id": i, "member": MEMBERS[i % 5], "date": f"2026-12-{1 + i % 28:02d}", "slot": "10:00-11:00",
-                   "price_paid": 45000}  # foto histórica: lo que pagó ese día
-        if variant == "A":    # embebida: la sala completa dentro de la reserva
-            booking["room"] = {"id": 3, "name": ROOM["name"], "floor": ROOM["floor"], "capacity": ROOM["capacity"]}
+        booking = {
+            "id": i,
+            "member": MEMBERS[i % 5],
+            "date": f"2026-12-{1 + i % 28:02d}",
+            "slot": "10:00-11:00",
+            "price_paid": 45000,
+        }  # foto histórica: lo que pagó ese día
+        if variant == "A":  # embebida: la sala completa dentro de la reserva
+            booking["room"] = {
+                "id": 3,
+                "name": ROOM["name"],
+                "floor": ROOM["floor"],
+                "capacity": ROOM["capacity"],
+            }
         elif variant == "B":  # referencia: solo el id de la sala
             booking["room_id"] = 3
-        else:                 # C: referencia más una copia del nombre, que es lo que muestra la lista
+        else:  # C: referencia más una copia del nombre, que es lo que muestra la lista
             booking["room_id"] = 3
             booking["room_name"] = ROOM["name"]
         store.insert("bookings", booking)
@@ -95,7 +119,11 @@ def rename_B(store):
 def rename_C(store):
     # TU TURNO: la variante C guarda el nombre en la sala y también en cada reserva.
     # Esto solo renombra la sala. Completa la función para que ninguna reserva quede con el nombre viejo.
-    return store.update_many("rooms", "id", 3, {"name": "Sala Pilarica"})
+    rooms = store.update_many("rooms", "id", 3, {"name": "Sala Pilarica"})
+    bookings = store.update_many(
+        "bookings", "room_id", 3, {"room_name": "Sala Pilarica"}
+    )
+    return rooms + bookings
 
 
 def measure(label, store, action):
@@ -105,20 +133,34 @@ def measure(label, store, action):
 
 
 rows = []
-for variant, read, move, rename in (("A", read_A, move_A, rename_A), ("B", read_B, move_B, rename_B), ("C", read_A, move_B, rename_C)):
+for variant, read, move, rename in (
+    ("A", read_A, move_A, rename_A),
+    ("B", read_B, move_B, rename_B),
+    ("C", read_A, move_B, rename_C),
+):
     s = build(variant)
     _, reads, _ = measure("lectura", s, read)
     moved = 0
     if move:
         _, _, moved = measure("piso", s, move)
     _, _, renamed = measure("nombre", s, rename)
-    stale = sum(1 for b in s.data["bookings"] if "room_name" in b and b["room_name"] != s.data["rooms"][0]["name"])
+    stale = sum(
+        1
+        for b in s.data["bookings"]
+        if "room_name" in b and b["room_name"] != s.data["rooms"][0]["name"]
+    )
     rows.append((variant, reads, moved, renamed, stale))
 
-print("variante | lecturas para mostrar la reserva | documentos al cambiar el piso | documentos al renombrar | reservas con nombre viejo")
+print(
+    "variante | lecturas para mostrar la reserva | documentos al cambiar el piso | documentos al renombrar | reservas con nombre viejo"
+)
 for variant, reads, moved, renamed, stale in rows:
-    print(f"   {variant}     |               {reads}                |             {moved}              |           {renamed}           |           {stale}")
+    print(
+        f"   {variant}     |               {reads}                |             {moved}              |           {renamed}           |           {stale}"
+    )
 if rows[2][4]:
-    print(f"\nFALTA: {rows[2][4]} reservas de la variante C quedaron con el nombre viejo. Completa rename_C.")
+    print(
+        f"\nFALTA: {rows[2][4]} reservas de la variante C quedaron con el nombre viejo. Completa rename_C."
+    )
 else:
     print("\nLa variante C quedó consistente.")
