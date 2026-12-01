@@ -164,3 +164,27 @@ if rows[2][4]:
     )
 else:
     print("\nLa variante C quedó consistente.")
+
+
+# 📝 MIS NOTAS (Encuentro 5 · La práctica: reservas del coworking · 30 nov 2026)
+#
+# ✅ Predicciones (y lo que salió):
+#    1. ¿Qué variante necesita DOS lecturas para mostrar la reserva con su sala? → B
+#       (solo guarda room_id: lee la reserva y luego va a buscar la sala).
+#    2. ¿En cuál cambiar el piso modifica 40 documentos? → A
+#       (el piso está copiado dentro de cada una de las 40 reservas).
+#    3. En C, si SOLO renombras la sala, ¿qué nombre ve la reserva? → el VIEJO
+#       ("Sala Alpujarra"): room_name es una copia y nadie la actualizó. Por eso
+#       antes de completar rename_C salía "FALTA: 40 reservas ... nombre viejo".
+#
+# ✅ rename_C completado: dos update_many, uno en rooms y otro en bookings
+#    (busca room_id == 3 y cambia room_name). Total: 1 + 40 = 41 documentos.
+#
+# ✅ Mi elección: VARIANTE C (referencia + copia del nombre).
+#    Motivo: lo que más se hace es MOSTRAR la lista de reservas, y la lista solo
+#    necesita el nombre → C la muestra con 1 lectura (como A). El piso y la
+#    capacidad NO están copiados, así que remodelar cuesta 1 documento (como B).
+#    El precio: renombrar toca 41 documentos y hay que ACORDARSE de actualizar la
+#    copia. Lo acepto porque renombrar una sala pasa muy rara vez.
+#    💰 price_paid queda como foto histórica en las tres variantes: lo que se
+#       pagó ese día no cambia aunque la sala cambie de precio.
