@@ -1,0 +1,272 @@
+[
+ {
+  "nombre": "Arroz Blanco Tía Rosa 2 kg",
+  "categoria": "granos",
+  "precio": 18500,
+  "existencias": 85
+ },
+ {
+  "nombre": "Frijol Cargamanto 500g",
+  "categoria": "granos",
+  "precio": 12900,
+  "existencias": 110
+ },
+ {
+  "nombre": "Leche UHT Alpina x 12 unidades",
+  "categoria": "lacteos",
+  "precio": 18000,
+  "existencias": 45
+ },
+ {
+  "nombre": "Yogur Griego Lala 4 unidades",
+  "categoria": "lacteos",
+  "precio": 9500,
+  "existencias": 72
+ },
+ {
+  "nombre": "Coca-Cola 2L",
+  "categoria": "bebidas",
+  "precio": 3800,
+  "existencias": 120
+ },
+ {
+  "nombre": "Agua Cristal 6 letras",
+  "categoria": "bebidas",
+  "precio": 7500,
+  "existencias": 98
+ },
+ {
+  "nombre": "Jabón en barra Dove 3 unidades",
+  "categoria": "aseo",
+  "precio": 11500,
+  "existencias": 60
+ },
+ {
+  "nombre": "Papel Higiénico marca marca 12 rollos",
+  "categoria": "aseo",
+  "precio": 17500,
+  "existencias": 33
+ },
+ {
+  "nombre": "Pan de bono 6 unidades",
+  "categoria": "panaderia",
+  "precio": 6500,
+  "existencias": 105
+ },
+ {
+  "nombre": "Arepa de maíz blanca 1 kg",
+  "categoria": "panaderia",
+  "precio": 8200,
+  "existencias": 55
+ },
+ {
+  "nombre": "Galletas María paquete grande",
+  "categoria": "snacks",
+  "precio": 5900,
+  "existencias": 88
+ },
+ {
+  "nombre": "Maní tostado 250g",
+  "categoria": "snacks",
+  "precio": 4200,
+  "existencias": 120
+ },
+ {
+  "nombre": "Atún enlatado Chef 3 unidades",
+  "categoria": "enlatados",
+  "precio": 13500,
+  "existencias": 78
+ },
+ {
+  "nombre": "Tomate pelado enlatado 420g",
+  "categoria": "enlatados",
+  "precio": 3100,
+  "existencias": 115
+ },
+ {
+  "nombre": "Café Molido Juan Valdez 500g",
+  "categoria": "granos",
+  "precio": 14500,
+  "existencias": 40
+ },
+ {
+  "nombre": "Huevos frescos Bandeja de 12 unidades",
+  "categoria": "lacteos",
+  "precio": 11000,
+  "existencias": 92
+ },
+ {
+  "nombre": "Pasta de aguacate cremosa 250g",
+  "categoria": "lacteos",
+  "precio": 7800,
+  "existencias": 67
+ },
+ {
+  "nombre": "Gaseosa Sprite 2L",
+  "categoria": "bebidas",
+  "precio": 3500,
+  "existencias": 120
+ },
+ {
+  "nombre": "Jabón líquido para manos 1 litro",
+  "categoria": "aseo",
+  "precio": 15000,
+  "existencias": 48
+ },
+ {
+  "nombre": "Pan de yuca fresco",
+  "categoria": "panaderia",
+  "precio": 3200,
+  "existencias": 95
+ },
+ {
+  "nombre": "Chicharrones de cerdo 500g",
+  "categoria": "snacks",
+  "precio": 7500,
+  "existencias": 50
+ },
+ {
+  "nombre": "Salsa de soya 500ml",
+  "categoria": "enlatados",
+  "precio": 6200,
+  "existencias": 80
+ },
+ {
+  "nombre": "Maíz en grano congelado 1 kg",
+  "categoria": "granos",
+  "precio": 16000,
+  "existencias": 22
+ },
+ {
+  "nombre": "Mantequilla Lala 200g",
+  "categoria": "lacteos",
+  "precio": 8900,
+  "existencias": 58
+ },
+ {
+  "nombre": "Té negro en bolsitas 20 unidades",
+  "categoria": "bebidas",
+  "precio": 9900,
+  "existencias": 77
+ },
+ {
+  "nombre": "Detergente líquido 1.5 litros",
+  "categoria": "aseo",
+  "precio": 19500,
+  "existencias": 30
+ },
+ {
+  "nombre": "Panadería artesanal de queso",
+  "categoria": "panaderia",
+  "precio": 4500,
+  "existencias": 100
+ },
+ {
+  "nombre": "Caramelos mixtos bolsa grande",
+  "categoria": "snacks",
+  "precio": 3900,
+  "existencias": 112
+ },
+ {
+  "nombre": "Garbanzos cocidos 500g",
+  "categoria": "enlatados",
+  "precio": 9500,
+  "existencias": 63
+ },
+ {
+  "nombre": "Granos de cacao para repostería 1kg",
+  "categoria": "granos",
+  "precio": 25000,
+  "existencias": 18
+ },
+ {
+  "nombre": "Queso blanco fresco 500g",
+  "categoria": "lacteos",
+  "precio": 14000,
+  "existencias": 70
+ },
+ {
+  "nombre": "Jugo de naranja natural 1L",
+  "categoria": "bebidas",
+  "precio": 7900,
+  "existencias": 90
+ },
+ {
+  "nombre": "Jabón de ropa líquido 3 litros",
+  "categoria": "aseo",
+  "precio": 22000,
+  "existencias": 25
+ },
+ {
+  "nombre": "Pan francés paquete de 6",
+  "categoria": "panaderia",
+  "precio": 7200,
+  "existencias": 118
+ },
+ {
+  "nombre": "Chifles de plátano paquete",
+  "categoria": "snacks",
+  "precio": 5500,
+  "existencias": 42
+ },
+ {
+  "nombre": "Aceitunas rellenas envasadas 400g",
+  "categoria": "enlatados",
+  "precio": 11900,
+  "existencias": 55
+ },
+ {
+  "nombre": "Quinua en grano 500g",
+  "categoria": "granos",
+  "precio": 17000,
+  "existencias": 38
+ },
+ {
+  "nombre": "Crema de leche entera 200ml",
+  "categoria": "lacteos",
+  "precio": 6800,
+  "existencias": 82
+ },
+ {
+  "nombre": "Refresco de limón natural 2L",
+  "categoria": "bebidas",
+  "precio": 3300,
+  "existencias": 120
+ },
+ {
+  "nombre": "Jabón antibacteriano en barra",
+  "categoria": "aseo",
+  "precio": 9500,
+  "existencias": 51
+ },
+ {
+  "nombre": "Pan integral de molde 500g",
+  "categoria": "panaderia",
+  "precio": 10500,
+  "existencias": 75
+ },
+ {
+  "nombre": "Palomitas de maíz gourmet bolsa",
+  "categoria": "snacks",
+  "precio": 3500,
+  "existencias": 99
+ },
+ {
+  "nombre": "Maíz tierno enlatado 350g",
+  "categoria": "enlatados",
+  "precio": 5800,
+  "existencias": 68
+ },
+ {
+  "nombre": "Lenteja roja seca 1kg",
+  "categoria": "granos",
+  "precio": 15500,
+  "existencias": 44
+ },
+ {
+  "nombre": "Quesillo artesanal 400g",
+  "categoria": "lacteos",
+  "precio": 19900,
+  "existencias": 35
+ }
+]

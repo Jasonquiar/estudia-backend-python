@@ -13,6 +13,7 @@ encuentros/            Código de cada encuentro (demo y práctica)
   03-pruebas-que-detectan/
   04-integracion-continua/
   05-documentos-y-colecciones/
+  06-crud-e-indices/
 plantilla-proyecto/    Punto de partida para tu repositorio (con compose.yaml y .env.example)
 compose.yaml           MongoDB del curso (docker compose up -d)
 .devcontainer/         Entorno listo para GitHub Codespaces (Python + MongoDB)
