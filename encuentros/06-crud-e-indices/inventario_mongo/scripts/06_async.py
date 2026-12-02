@@ -1,4 +1,12 @@
 """PyMongo Async (AsyncMongoClient): la API oficial que reemplaza a Motor."""
+# 📝 MIS NOTAS (Encuentro 6 · Apartado 4: driver asíncrono · 2 dic 2026)
+#
+# 🎯 La misma operación, pero ASÍNCRONA: con async/await el programa puede atender
+#    otras cosas mientras espera la respuesta de MongoDB (útil en una API con muchos
+#    usuarios a la vez). AsyncMongoClient es el oficial; Motor (el viejo) está deprecado.
+#    Las reglas son las mismas: el recibo trae matched_count y modified_count.
+# ✅ Salida: matched_count = 1 · modified_count = 1
+#           leído: {'sku': 'CAFE-500', 'existencias': 7}
 import asyncio
 
 import _path  # noqa: F401
