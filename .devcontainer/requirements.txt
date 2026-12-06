@@ -5,3 +5,10 @@ pytest>=8
 pytest-cov
 ruff
 unidecode
+fastapi
+httpx
+uvicorn
+pyjwt
+pwdlib[argon2]
+python-dotenv
+python-multipart
