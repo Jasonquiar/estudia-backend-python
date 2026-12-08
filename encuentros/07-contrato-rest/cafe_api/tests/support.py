@@ -1,4 +1,10 @@
 """Lo común de las pruebas: una base test_<uuid> propia, la carta de hoy sembrada y un cliente HTTP que usa esa base."""
+# 📝 MIS NOTAS (Encuentro 7 · 7 dic 2026)
+#
+# 🎯 La "trastienda" de las pruebas. No hay que modificarlo, pero conviene entender las tres funciones:
+#    isolated_database() → crea test_<12 hex>, la entrega a la prueba y SIEMPRE la borra (finally).
+#    http_client(db)     → siembra la carta en esa base y reemplaza get_service por un servicio que la usa.
+#    clear_overrides()   → quita el reemplazo al final, para que no se "contagie" a la siguiente prueba.
 import os
 import uuid
 
@@ -38,8 +44,12 @@ def http_client(db):
     seed_menu(db["products"])
     service = ReservationService(ProductsRepo(db["products"]), ReservationsRepo(db["reservations"]))
     app.dependency_overrides[get_service] = lambda: service
+    # 📝 ⭐ "Cuando una ruta pida get_service, entrégale ESTE servicio". Es el mismo truco del mock del
+    #    Encuentro 3: la API es la real, pero la base es la de prueba.
     # raise_server_exceptions=False: un fallo del servidor llega como 500, no como excepción dentro de la prueba
     client = TestClient(app, raise_server_exceptions=False)
+    # 📝 TestClient habla con la API sin levantar uvicorn: api.get("/preparations") es como un curl.
+    #    raise_server_exceptions=False → un error del servidor llega como 500 (así lo verías en la vida real).
     return client
 
 

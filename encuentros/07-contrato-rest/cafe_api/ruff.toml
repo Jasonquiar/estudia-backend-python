@@ -1,3 +1,6 @@
+# 📝 MIS NOTAS (Encuentro 7 · 7 dic 2026)
+# 🎯 La misma configuración del Encuentro 4, con líneas de hasta 140 caracteres
+#    (las rutas de FastAPI con todos sus parámetros son largas).
 line-length = 140
 target-version = "py311"
 

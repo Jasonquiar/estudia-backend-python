@@ -1,3 +1,5 @@
+# 📝 MIS NOTAS (Encuentro 7 · 7 dic 2026)
+# 🎯 Lo que Git NO sube: el entorno virtual, cachés y .env (ahí podría ir una MONGO_URI con contraseña).
 .venv/
 __pycache__/
 .pytest_cache/

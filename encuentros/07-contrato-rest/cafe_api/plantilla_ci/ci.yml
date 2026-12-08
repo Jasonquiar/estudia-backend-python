@@ -1,0 +1,56 @@
+# 🚀 RETO "ci.yml con servicio mongo" (Para después).
+# Basado en la plantilla del Encuentro 6 (encuentros/06-crud-e-indices/plantilla_ci/ci.yml).
+#
+# Para activarlo, cópialo a la RAÍZ del repositorio:
+#   mkdir -p .github/workflows && cp encuentros/07-contrato-rest/cafe_api/plantilla_ci/ci.yml .github/workflows/ci.yml
+# (GitHub Actions solo lee los workflows de .github/workflows/ en la raíz, nunca los de subcarpetas.)
+#
+# 📝 ¿Por qué el servicio mongo? Sin MongoDB, las 37 pruebas salen *skipped* y el CI queda VERDE sin haber probado nada.
+#    Omitida no es aprobada: por eso el último paso falla si hubo alguna prueba omitida.
+name: CI cafe_api
+
+on:
+  push:
+    paths:
+      - "encuentros/07-contrato-rest/cafe_api/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: encuentros/07-contrato-rest/cafe_api   # <-- todos los comandos corren dentro de cafe_api
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      MONGO_URI: mongodb://localhost:27017   # el servicio de arriba, visto desde el job
+    steps:
+      - name: Traer el código
+        uses: actions/checkout@v7
+
+      - name: Preparar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements.txt ruff
+
+      - name: Revisar estilo (Ruff)
+        run: python -m ruff check .
+
+      - name: Pruebas del profesor y de los retos (omitida no es aprobada)
+        shell: bash   # con shell: bash, GitHub usa "pipefail": si pytest falla, el paso falla aunque haya un | tee
+        run: |
+          python -m pytest tests ejercicios retos -v -rs | tee salida.txt   # -rs muestra el motivo de cada omitida
+          if grep -q "skipped" salida.txt; then echo "Hay pruebas omitidas: MongoDB no estaba disponible"; exit 1; fi

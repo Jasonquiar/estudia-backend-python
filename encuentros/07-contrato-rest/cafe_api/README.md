@@ -1,3 +1,47 @@
+> **📝 MIS NOTAS** · Encuentro 7 · 7 dic 2026
+> Mis notas completas (qué enseña, la dinámica de la clase, la ruta por los archivos, las salidas esperadas y el glosario) están en el README de la carpeta de arriba: `../README.md`.
+> Aquí solo dejo el **orden de trabajo** y lo que hace cada código de estado. Debajo de la línea, el material del profesor sin cambios.
+
+### 📝 Mi orden de trabajo en clase
+
+1. **Terminal 1** (el servidor; se queda ocupada):
+   ```sh
+   source .venv/bin/activate && export MONGO_URI=mongodb://localhost:27017
+   python src/seed.py --solo-carta          # → Base cafe_dev: 4 preparaciones y 0 reservas
+   uvicorn main:app --app-dir src --reload  # → Uvicorn running on http://127.0.0.1:8000
+   ```
+2. **Terminal 2** (curl y pruebas; mismo `source` y `export`):
+   ```sh
+   curl -s localhost:8000/preparations      # → lista de 4 (PRENSA, V60, KYOTO, SIPHON: por precio)
+   python -m pytest tests                   # → 8 passed
+   python -m pytest ejercicios -v           # → 14 failed, 15 passed al empezar
+   ```
+3. **Una vuelta a la vez:** `python -m pytest ejercicios/test_v1_contrato_get.py -v` → completar los `# TODO (V1)` → repetir hasta 🟢. Luego V2, V3, V4.
+4. Al final: `python -m pytest tests ejercicios` (todo verde) y `python -m ruff check .`
+5. ✅ **Hecho el 7 dic 2026:** `37 passed` y Ruff limpio. La tabla "Estado de cada pieza" está llena en `../README.md`.
+
+### 📝 🚀 Mis retos "Para después" (marcados con `# 🚀 RETO` en el código)
+
+| Reto | Dónde | Cómo probarlo |
+|---|---|---|
+| PUT frente a PATCH | `PUT /reservations/{id}` en `src/main.py`, `service.replace_reservation` | `python -m pytest retos/test_reto_put.py -v` |
+| La cata del sábado | `/tastings` · `src/tastings_repo.py`, `src/tasting_service.py` | `python -m pytest retos/test_reto_catas.py -v` (en `/docs`, antes `python src/seed.py --solo-carta`) |
+| Transacciones | Explicado en `../README.md` (mi Mongo es standalone: no las admite) | Investigado, no ejecutado |
+| `ci.yml` con mongo | `plantilla_ci/ci.yml` | Copiarlo a `.github/workflows/` en la raíz |
+
+Las pruebas de los retos van **aparte** (`python -m pytest retos` → `14 passed`), para que `python -m pytest` siga dando la meta del profesor: `37 passed`.
+
+### 📝 Chuleta de códigos
+
+| Código | Quién lo decide | Ejemplo de hoy |
+|---|---|---|
+| **422** | Pydantic (`schemas.py`), **antes** de la ruta | `"cups": "dos"`, teléfono `12345` |
+| **404** | El servicio lanza `NotFoundError` | sku `CHEMEX`, reserva que no existe |
+| **409** | El servicio lanza `BusinessRuleError` | 3 tazas, PRENSA, sin tazas |
+| **201 / 200 / 204** | La ruta (`status_code=`) | crear / leer o cambiar / borrar |
+
+---
+
 # cafe_api · el contrato REST del Café La Ladera
 
 **Pregunta del día:** si la regla vive solo en la página, ¿qué pasa cuando alguien le escribe directo al servidor?
