@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Café La Ladera · consumo de la API</title>
+<style>body{font-family:Arial,sans-serif;max-width:720px;margin:2rem auto}pre{background:#f4f4f4;padding:12px;white-space:pre-wrap}input,button{font-size:16px;margin:4px}</style>
+</head>
+<body>
+<h1>Café La Ladera</h1>
+<p>API: <input id="api" value="http://127.0.0.1:8000" size="40"></p>
+<p><input id="email" placeholder="correo" size="30"><input id="clave" type="password" placeholder="clave"><button id="entrar">Iniciar sesión</button></p>
+<p><button id="carta">Ver la carta</button><button id="lista">Ver todas las reservas</button></p>
+<pre id="salida">Sin llamadas todavía.</pre>
+<script>
+let token = null;
+const out = (t) => { document.getElementById("salida").textContent = t; };
+const api = () => document.getElementById("api").value.replace(/\/$/, "");
+const FALLO = "No se pudo completar la llamada: revisa que la API esté encendida, la URL y CORS (el origen de esta página debe estar en ALLOWED_ORIGINS).";
+async function call(path, options = {}) {
+  try {
+    const r = await fetch(api() + path, options);
+    out(r.status + " " + (await r.text()).slice(0, 400));
+  } catch (e) {
+    out(FALLO);
+  }
+}
+document.getElementById("entrar").onclick = async () => {
+  try {
+    const body = new URLSearchParams({ username: document.getElementById("email").value, password: document.getElementById("clave").value });
+    const r = await fetch(api() + "/token", { method: "POST", body });
+    const data = await r.json();
+    token = data.access_token || null;
+    out(r.status + (token ? " sesión iniciada" : " " + JSON.stringify(data)));
+  } catch (e) {
+    out(FALLO);
+  }
+};
+document.getElementById("carta").onclick = () => call("/preparations");
+document.getElementById("lista").onclick = () => call("/reservations", { headers: { Authorization: "Bearer " + token } });
+</script>
+</body>
+</html>

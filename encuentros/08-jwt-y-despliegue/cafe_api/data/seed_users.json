@@ -1,0 +1,10 @@
+[
+  {"name": "Sofía Gómez", "email": "sofia.gomez@gmail.com", "role": "customer"},
+  {"name": "Andrés Restrepo", "email": "andres.restrepo@hotmail.com", "role": "customer"},
+  {"name": "Valentina Vargas", "email": "valentina.vargas@outlook.com", "role": "customer"},
+  {"name": "Santiago Moreno", "email": "santiago.moreno@yahoo.com", "role": "customer"},
+  {"name": "Isabella Castro", "email": "isabella.castro@gmail.com", "role": "customer"},
+  {"name": "Sebastián López", "email": "sebastian.lopez@hotmail.com", "role": "customer"},
+  {"name": "Juan David García", "email": "juandavid.garcia@cafeladera.co", "role": "barista"},
+  {"name": "María Camila Rojas", "email": "maria.camila.rojas@cafeladera.co", "role": "barista"}
+]
