@@ -1,4 +1,5 @@
 """Las dos formas de decir que no, sin HTTP: el servicio lanza estas excepciones y main.py las traduce a 404 y 409."""
+# 📝 Resumen: 404, 409 y (nuevo) 403. El 401 no está aquí: lo decide main.py con el token.
 
 
 class NotFoundError(Exception):

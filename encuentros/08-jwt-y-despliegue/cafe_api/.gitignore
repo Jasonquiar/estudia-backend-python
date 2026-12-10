@@ -1,3 +1,4 @@
+# 📝 .env nunca se sube; .env.example sí (excepción con !).
 .env
 .env.*
 !.env.example

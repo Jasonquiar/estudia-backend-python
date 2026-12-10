@@ -1,6 +1,7 @@
 """Conexión a MongoDB con el mismo contrato del encuentro anterior: la URI vive en una variable de entorno,
 la base se elige con MONGO_DB (hoy, por defecto, cafe_dev) y solo se escribe o se borra en bases _dev o test_<uuid>.
 Todo el código de hoy pasa por aquí antes de escribir o borrar."""
+# 📝 Resumen: igual que el E7 · solo escribe en bases _dev o test_<uuid>.
 import os
 import re
 import sys

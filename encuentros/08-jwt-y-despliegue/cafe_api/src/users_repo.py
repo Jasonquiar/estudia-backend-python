@@ -1,3 +1,4 @@
+# 📝 Resumen: colección users {email, password_hash, role}. Índice único por email; nunca guarda la clave.
 from pymongo import ASCENDING
 
 

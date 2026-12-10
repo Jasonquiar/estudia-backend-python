@@ -1,4 +1,5 @@
 """Vuelta 1 · completa authenticate_user en src/auth.py."""
+# 📝 python -m pytest ejercicios/test_v1_login.py -v → 5 passed (antes: 2 failed, 3 passed)
 
 
 def test_login_returns_a_bearer_token(client, password):

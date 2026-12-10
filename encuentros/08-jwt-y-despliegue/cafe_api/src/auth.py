@@ -1,4 +1,5 @@
 """Registrar y autenticar usuarios. La clave entra por aquí y sale como hash: no se guarda ni se devuelve."""
+# 📝 Resumen: login. La clave se compara con su hash; nunca se guarda ni se devuelve. Vuelta 1: authenticate_user.
 from security import hash_password, verify_password  # noqa: F401
 
 ROLES = ("barista", "customer")
@@ -14,7 +15,11 @@ def register_user(users, email, password, role="customer"):
 
 def authenticate_user(users, email, password):
     """Devuelve el usuario si el correo existe y la clave coincide con su hash; si no, None (sin decir cuál falló)."""
-    # TODO (vuelta 1): busca al usuario por correo con users.get_by_email.
-    #   Si no existe, o la clave no coincide con su password_hash, devuelve None (la misma respuesta en ambos casos).
-    #   Si coincide, devuelve el usuario. Usa verify_password; _DUMMY_HASH sirve para que ambos caminos tarden parecido.
-    return None
+    # ✅ V1 resuelta · ANTES: return None (nadie podía iniciar sesión)
+    user = users.get_by_email(email)  # {email, password_hash, role} o None
+    if user is None:
+        verify_password(password, _DUMMY_HASH)  # gasta el mismo tiempo: no se nota que el correo no existe
+        return None
+    if not verify_password(password, user["password_hash"]):  # clave mala → misma respuesta
+        return None
+    return user  # correo y clave correctos

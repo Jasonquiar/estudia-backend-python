@@ -1,3 +1,4 @@
+# 📝 Resumen: las pruebas completas · python -m pytest → 42 passed. Sin MONGO_URI salen skipped (no cuentan).
 import os
 import secrets
 import uuid

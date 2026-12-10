@@ -3,6 +3,7 @@
   python src/seed.py --solo-carta    solo la carta, con las tazas de hoy completas (20 + 15 + 15 = 50)
 La clave de los usuarios no está en el repositorio: la define quien siembra (SEED_PASSWORD, en tu .env).
 Borra y vuelve a crear products, reservations y users: solo se puede correr en una base _dev."""
+# 📝 Resumen: siembra carta + 8 usuarios (clave = SEED_PASSWORD del .env) + 6 reservas con owner. BORRA lo anterior.
 import json
 import os
 import sys

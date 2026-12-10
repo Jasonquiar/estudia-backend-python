@@ -1,3 +1,4 @@
+# 📝 Nuevas en el E8: pyjwt (tokens) · pwdlib[argon2] (hash) · python-dotenv (.env) · python-multipart (formulario de /token)
 fastapi>=0.115
 uvicorn>=0.30
 httpx>=0.27

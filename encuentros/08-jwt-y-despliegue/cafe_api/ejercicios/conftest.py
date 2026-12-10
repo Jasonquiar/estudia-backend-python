@@ -1,5 +1,6 @@
 """Fixtures de los ejercicios: la API real sobre una base test_<uuid> que se borra al final.
 Sin MONGO_URI o sin servidor, las pruebas salen skipped con su motivo. Las claves se generan en cada corrida."""
+# 📝 Resumen: cada prueba siembra una base test_<uuid> con claves inventadas; act_as se hace pasar por alguien (V3).
 import os
 import secrets
 import uuid

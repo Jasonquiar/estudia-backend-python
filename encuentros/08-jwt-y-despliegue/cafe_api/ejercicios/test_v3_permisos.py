@@ -1,4 +1,5 @@
 """Vuelta 3 · completa authorize en src/service.py. Con identidad fijada: aquí solo se prueba la regla (403), no el token."""
+# 📝 python -m pytest ejercicios/test_v3_permisos.py -v → 5 passed (antes: 2 failed, 3 passed)
 
 
 def reservation_id(client, email):

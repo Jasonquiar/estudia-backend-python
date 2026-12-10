@@ -1,5 +1,6 @@
 """ReservationService: TODAS las reglas de negocio del café. No sabe nada de HTTP: lanza NotFoundError, BusinessRuleError o ForbiddenError
 y main.py decide el código. Tampoco toca MongoDB directamente: pasa por los repositorios."""
+# 📝 Resumen: reglas del café + identidad. Cada reserva tiene owner; 403 = sé quién eres, pero no te toca. Vuelta 3: authorize.
 from errors import BusinessRuleError, ForbiddenError, NotFoundError
 
 MAX_CUPS_PER_PERSON = 2
@@ -17,9 +18,12 @@ def is_barista(user):
 
 def authorize(user, reservation):
     """Autorización: la barista toca cualquier reserva; un cliente, solo las suyas. Si no, 403."""
-    # TODO (vuelta 3): la barista (is_barista) puede con cualquier reserva; un cliente, solo con las suyas (reservation["owner"]).
-    #   En cualquier otro caso lanza ForbiddenError("Esa reserva no es tuya").
-    raise ForbiddenError("Esa reserva no es tuya")
+    # ✅ V3 resuelta · ANTES: solo el raise (nadie tocaba ninguna reserva)
+    if is_barista(user):  # la barista puede con todo
+        return
+    if reservation.get("owner") == user["email"]:  # el cliente, solo lo suyo
+        return
+    raise ForbiddenError("Esa reserva no es tuya")  # cualquier otro → 403
 
 
 class ReservationService:
@@ -55,9 +59,9 @@ class ReservationService:
 
     def list_reservations(self, user):
         """Lista con nombres y teléfonos: dato personal, solo para la barista."""
-        if not is_barista(user):
-            raise ForbiddenError("Solo la barista ve la lista de reservas")
-        return [public(doc) for doc in self.reservations.list_all()]
+        if not is_barista(user):  # ① ¿eres barista?
+            raise ForbiddenError("Solo la barista ve la lista de reservas")  # no → 403
+        return [public(doc) for doc in self.reservations.list_all()]  # ② sí → trae todas · ③ public: formato del contrato
 
     def read_reservation(self, reservation_id, user):
         doc = self.get_reservation(reservation_id)

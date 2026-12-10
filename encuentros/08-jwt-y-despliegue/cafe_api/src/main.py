@@ -1,6 +1,7 @@
 """Rutas delgadas: reciben el pedido, llaman al servicio y traducen sus excepciones a 404, 409 y 403.
 Aquí no hay reglas del café ni consultas a MongoDB. Desde el E8 hay identidad: el token dice quién eres (401 si no se puede saber)
 y el servicio decide qué puedes hacer (403 si no)."""
+# 📝 Resumen: current_user = ¿quién eres? (401) · el servicio = ¿te toca? (403) · luego 404/409/422 como en el E7.
 
 from functools import lru_cache
 
@@ -32,7 +33,7 @@ app = FastAPI(
 # CORS: solo los orígenes de la página del café; el navegador es quien hace cumplir la regla
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.allowed_origins(),
+    allow_origins=settings.allowed_origins(),  # V4 · se lee 1 vez al arrancar: si cambias el .env, reinicia uvicorn
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )

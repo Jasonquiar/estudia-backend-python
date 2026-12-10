@@ -1,5 +1,6 @@
 """Configuración desde el entorno. Nada de esto vive en el código ni en el repositorio:
 en tu máquina sale de .env (ignorado por git) y en el servidor, de las variables del panel."""
+# 📝 Resumen: lo que cambia entre mi PC y el servidor sale del entorno (.env o panel). Vuelta 4: allowed_origins.
 import os
 
 DEFAULT_ORIGINS = "http://127.0.0.1:5500,http://localhost:5500"
@@ -17,6 +18,6 @@ def jwt_expire_minutes():
 
 
 def allowed_origins():
-    # TODO (vuelta 4): lee ALLOWED_ORIGINS del entorno (separados por coma); si no existe o está vacía, usa DEFAULT_ORIGINS.
-    #   Devuelve la lista sin espacios ni elementos vacíos.
-    return []
+    # ✅ V4 resuelta · ANTES: return [] (ningún navegador podía leer la API)
+    raw = os.environ.get("ALLOWED_ORIGINS") or DEFAULT_ORIGINS  # sin variable (o vacía) → los 2 orígenes locales
+    return [origin.strip() for origin in raw.split(",") if origin.strip()]  # partir por comas, sin espacios ni vacíos

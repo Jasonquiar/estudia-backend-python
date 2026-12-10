@@ -1,4 +1,5 @@
 """Demo de la vuelta 2: los cuatro estados de un token. Necesita JWT_SECRET en el entorno o en .env. Uso: python scripts/estados.py"""
+# 📝 Salida: sin token → absent · bueno → valid · alterado → invalid · vencido → expired (necesita JWT_SECRET en .env).
 import sys
 from datetime import timedelta
 from pathlib import Path

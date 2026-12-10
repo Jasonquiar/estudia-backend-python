@@ -1,4 +1,5 @@
 """Vuelta 4 · completa allowed_origins en src/settings.py. CORS desde HTTP y desde el entorno."""
+# 📝 python -m pytest ejercicios/test_v4_cors.py -v → 4 passed (antes: 3 failed, 1 passed)
 import settings
 from fastapi.testclient import TestClient
 from main import app

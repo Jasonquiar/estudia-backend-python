@@ -1,4 +1,5 @@
 """Colección reservations: {_id, name, phone, sku, cups, owner}. Solo guarda y lee; las reglas viven en el servicio."""
+# 📝 Resumen: igual que el E7 + owner en cada reserva y list_all (solo la usa la barista).
 from bson import ObjectId
 from bson.errors import InvalidId
 from pymongo import ReturnDocument

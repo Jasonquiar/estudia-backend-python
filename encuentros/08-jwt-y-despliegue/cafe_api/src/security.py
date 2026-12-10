@@ -1,4 +1,5 @@
 """Contraseñas con hash y tokens JWT. Dos ideas: guardar un hash, nunca la clave; y verificar siempre firma, algoritmo y expiración."""
+# 📝 Resumen: hash de claves (argon2) y JWT = cabecera.payload.firma. Firmado NO es cifrado. Vuelta 2: decode_token.
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -39,8 +40,12 @@ def create_access_token(email, role, expires_delta=None):
 
 def decode_token(token):
     """Devuelve el payload si el token es válido; si no, lanza TokenAbsent, TokenInvalid o TokenExpired."""
-    # TODO (vuelta 2): sin token -> TokenAbsent. Con token, verifica con jwt.decode: la clave de settings.jwt_secret(),
-    #   el algoritmo explícito (ALGORITHM) y exp y sub obligatorios (options).
-    #   Un token vencido -> TokenExpired; cualquier otro fallo -> TokenInvalid.
-    #   Ojo con el orden de los except: ExpiredSignatureError es un caso particular de InvalidTokenError.
-    raise TokenInvalid()
+    # ✅ V2 resuelta · ANTES: raise TokenInvalid() (ningún token servía)
+    if not token:  # ausente (None o "")
+        raise TokenAbsent()
+    try:
+        return jwt.decode(token, settings.jwt_secret(), algorithms=[ALGORITHM], options={"require": ["exp", "sub"]})  # válido
+    except jwt.ExpiredSignatureError:  # vencido · va PRIMERO: es un caso particular del de abajo
+        raise TokenExpired()
+    except jwt.InvalidTokenError:  # firma mala, otro algoritmo, formato roto o falta exp/sub
+        raise TokenInvalid()

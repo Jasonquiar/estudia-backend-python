@@ -1,5 +1,6 @@
 """Colección products = la carta de hoy. Mismo sku único y mismo $inc del encuentro anterior;
 `cups_available` (antes `existencias`) son las tazas disponibles hoy y `reservable` dice si la preparación se puede reservar."""
+# 📝 Resumen: igual que el E7 · reserve descuenta con $gte + $inc en una sola operación.
 from pymongo import ASCENDING
 
 LIST_FIELDS = {"_id": 0}

@@ -1,4 +1,5 @@
 """Vuelta 2 · completa decode_token en src/security.py. Los cuatro estados, vistos desde HTTP."""
+# 📝 python -m pytest ejercicios/test_v2_estados.py -v → 6 passed (antes: 4 failed, 2 passed)
 from datetime import timedelta
 
 import jwt

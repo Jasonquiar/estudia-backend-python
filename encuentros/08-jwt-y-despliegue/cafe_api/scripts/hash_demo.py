@@ -1,4 +1,5 @@
 """Demo de la vuelta 1: el hash nunca es la clave, y cada hash lleva su propia sal. Uso: python scripts/hash_demo.py"""
+# 📝 Salida: hash $argon2id$… · ¿mismo hash dos veces? False (la sal) · verify buena True · mala False.
 import sys
 from pathlib import Path
 

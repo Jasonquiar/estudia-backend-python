@@ -1,3 +1,10 @@
+> **📝 MIS NOTAS** · Esta ficha es un **entregable de la Vuelta 4**: la lleno yo, pieza por pieza, con honestidad.
+> - **ejecutado** = lo hice y lo vi (pego la salida). **simulado** = lo imité y digo cómo. **pendiente** = no lo hice y digo qué falta.
+> - Las 4 primeras filas se pueden hacer **en mi computador** (WSL + MongoDB de Windows). Las 3 últimas necesitan un servicio en la nube (Render y Atlas): si piden tarjeta o algo de pago, quedan **pendiente**, y eso es válido.
+> - Debajo, la ficha original del profesor.
+
+---
+
 # Ficha de despliegue · API del café
 
 Prepara la API para correr **fuera de tu máquina**. Cada pieza lleva su estado; empieza todas en «por comprobar» y cámbialas solo cuando hayas hecho la comprobación.
@@ -6,13 +13,13 @@ Prepara la API para correr **fuera de tu máquina**. Cada pieza lleva su estado;
 
 | Pieza | Estado | Cómo lo comprobé |
 |---|---|---|
-| API con `uvicorn` y `.env` en mi máquina | por comprobar | |
-| Pruebas con MongoDB real, dos veces seguidas | por comprobar | |
-| Llamada con `curl` y token (200, 401, 403) | por comprobar | |
-| Preflight CORS con `curl` (origen permitido y no permitido) | por comprobar | |
-| `fetch` desde la página en el navegador | por comprobar | |
-| API en un servicio de alojamiento (remoto) | por comprobar | |
-| MongoDB en la nube (remoto) | por comprobar | |
+| API con `uvicorn` y `.env` en mi máquina | **ejecutado** | 9 dic 2026 · WSL + MongoDB 9.0.8 de Windows · `uvicorn main:app --app-dir src --port 8000` → `GET /preparations` 200 · `.env` fuera de git (`git status` no lo muestra) |
+| Pruebas con MongoDB real, dos veces seguidas | **ejecutado** | `python -m pytest` → `42 passed` y otra vez `42 passed` · `python -m pytest ejercicios` → `20 passed` |
+| Llamada con `curl` y token (200, 401, 403) | **ejecutado** | `GET /reservations`: sin token **401** · token de Sofía **403** · token de la barista **200** |
+| Preflight CORS con `curl` (origen permitido y no permitido) | **ejecutado** | `OPTIONS` con `Origin: http://127.0.0.1:5500` → **200** + `access-control-allow-origin` · `Origin: https://otro-sitio.example` → **400** sin la cabecera |
+| `fetch` desde la página en el navegador | **pendiente** | Falta abrir `consumo/` en el puerto 5500, iniciar sesión y "Ver todas las reservas" |
+| API en un servicio de alojamiento (remoto) | **pendiente** | No desplegué en Render; antes hay que revisar hoy si el plan gratis pide tarjeta |
+| MongoDB en la nube (remoto) | **pendiente** | No creé el cluster en Atlas (usuario de base, IP permitida y `seed.py` con su URI) |
 
 Valores posibles: **ejecutado** (lo hice y lo vi), **simulado** (lo imité, y digo cómo) o **pendiente** (no lo hice, y digo qué falta).
 

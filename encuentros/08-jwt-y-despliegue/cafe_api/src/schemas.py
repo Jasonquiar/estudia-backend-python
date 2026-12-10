@@ -1,6 +1,7 @@
 """Los contratos de entrada y de salida. Los de entrada (`*In`, `*Patch`)
 se validan antes de entrar a la ruta; los de salida (`*Out`) comprueban la respuesta después de ejecutarla.
 Las claves son las mismas que ya usa la página del café."""
+# 📝 Resumen: contratos de entrada y salida. Nuevo en el E8: owner en ReservationOut y TokenOut.
 from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field
