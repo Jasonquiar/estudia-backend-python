@@ -61,6 +61,44 @@ app = FastAPI(
     "Página del café: https://github.com/jasonquiar/estudia-backend-python/tree/proyecto-final/proyecto-entrega",
     version="3.0",
 )
+
+# Los schemas de /docs en el mismo orden que los tags (FastAPI los ordena por abecedario).
+# Los tres últimos los crea FastAPI solo: el formulario de /token y el error 422.
+SCHEMA_ORDER = {
+    "HealthOut": None,
+    "RegisterIn": None,
+    "Body_login_token_post": "El formulario de POST /token (lo arma FastAPI): `username` = tu correo, `password` = tu clave.",
+    "TokenOut": None,
+    "UserOut": None,
+    "PreparationOut": None,
+    "ReservationIn": None,
+    "ReservationPatch": None,
+    "ReservationOut": None,
+    "TastingOut": None,
+    "ErrorOut": None,
+    "HTTPValidationError": "Respuesta 422 (la arma FastAPI): el pedido no cumple el contrato. Trae la lista de campos que fallaron.",
+    "ValidationError": "Un campo que falló: `loc` dice dónde, `msg` dice por qué.",
+}
+_default_openapi = app.openapi
+
+
+def ordered_openapi():
+    """El mismo OpenAPI de FastAPI, con los schemas reordenados y descritos. Se arma 1 vez y queda guardado."""
+    if app.openapi_schema:
+        return app.openapi_schema
+    spec = _default_openapi()
+    schemas = spec.get("components", {}).get("schemas", {})
+    for name, description in SCHEMA_ORDER.items():
+        if description and name in schemas:
+            schemas[name]["description"] = description
+    known = [n for n in SCHEMA_ORDER if n in schemas]
+    others = [n for n in schemas if n not in SCHEMA_ORDER]  # uno nuevo sin lugar asignado: al final, no se pierde
+    spec["components"]["schemas"] = {n: schemas[n] for n in known + others}
+    return spec
+
+
+app.openapi = ordered_openapi
+
 # CORS: solo los orígenes de la página del café; el navegador es quien hace cumplir la regla
 app.add_middleware(
     CORSMiddleware,
