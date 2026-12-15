@@ -6,7 +6,7 @@
 | | Enlace |
 |---|---|
 | Documentación de la API (lo que pide el profesor) | <https://cata-de-cafe-api.vercel.app/docs> |
-| Página del café | <https://cata-de-cafe.vercel.app> · *pendiente de publicar* |
+| Página del café | <https://cata-de-cafe.vercel.app> |
 | Código | este repositorio, rama `proyecto-final`, carpeta `proyecto-entrega/` |
 
 ---
@@ -286,8 +286,7 @@ Pega la salida en [DESPLIEGUE.md](api/DESPLIEGUE.md) y cambia cada pieza a **eje
 | API en local con MongoDB | **ejecutado** | 57 passed · smoke 8/8 (ver DESPLIEGUE.md) |
 | Página en local contra la API | **ejecutado** (sin navegador) | Llamadas reales de `api.js` con 200, 201, 204, 401, 403, 409 y 422 · CORS 5500 ✅ |
 | Atlas (proyecto Estud_IA) | **ejecutado** | `cafe_entrega_dev` sembrada · smoke local contra Atlas 8/8 |
-| Vercel API | **ejecutado** | `python scripts/smoke.py https://estudia-backend-python.vercel.app` → 8/8 (15 dic 2026) |
-| Vercel web + CORS | **pendiente** | Pasos 4 y 5 de "Cómo publicarlo" |
+| Vercel API + página + CORS | **ejecutado** | `python scripts/smoke.py https://cata-de-cafe-api.vercel.app https://cata-de-cafe.vercel.app` → **10/10** (15 dic 2026) |
 
 ## Bitácora de decisiones
 
