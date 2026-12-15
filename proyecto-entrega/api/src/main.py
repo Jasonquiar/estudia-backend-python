@@ -37,7 +37,7 @@ app = FastAPI(
     title="API del Café La Ladera",
     description="La carta de hoy, las reservas y la cata del sábado. Máximo 2 tazas por persona, la prensa francesa no se reserva; "
     "la cata tiene 8 cupos, 1 por persona. Para reservar hay que iniciar sesión (POST /token) o crear cuenta (POST /register). "
-    "Página del café: https://github.com/jasonquiar/estudia-backend-python/tree/mis-notas/proyecto-entrega",
+    "Página del café: https://github.com/jasonquiar/estudia-backend-python/tree/proyecto-final/proyecto-entrega",
     version="3.0",
 )
 # CORS: solo los orígenes de la página del café; el navegador es quien hace cumplir la regla

@@ -7,7 +7,7 @@
 |---|---|
 | Documentación de la API (lo que pide el profesor) | `https://<tu-api>.vercel.app/docs` · *pendiente de publicar* |
 | Página del café | `https://<tu-web>.vercel.app` · *pendiente de publicar* |
-| Código | este repositorio, rama `mis-notas`, carpeta `proyecto-entrega/` |
+| Código | este repositorio, rama `proyecto-final`, carpeta `proyecto-entrega/` |
 
 ---
 
@@ -189,7 +189,7 @@ python3 -m http.server 5500             # → http://127.0.0.1:5500 (el puerto 5
 ### 2 · Subir el código a GitHub
 
 ```bash
-git push origin mis-notas
+git push origin proyecto-final
 ```
 
 ### 3 · Vercel: proyecto de la API
@@ -197,7 +197,7 @@ git push origin mis-notas
 1. En vercel.com → **Add New → Project** → importa `jasonquiar/estudia-backend-python`.
 2. **Root Directory:** `proyecto-entrega/api` · **Framework Preset:** FastAPI (o Other). No hace falta build command.
 3. **Environment Variables** (la lista completa está en [DESPLIEGUE.md](api/DESPLIEGUE.md)): `MONGO_URI`, `MONGO_DB=cafe_entrega_dev` y un `JWT_SECRET` nuevo. `ALLOWED_ORIGINS` se pone en el paso 5.
-4. **Settings → Git → Production Branch:** `mis-notas` (tu `main` está en el Encuentro 2).
+4. **Settings → Git → Production Branch:** `proyecto-final` (la rama de desarrollo; `main` es del profesor y `mis-notas` son las notas del curso).
 5. Deploy → en el log debe salir Python 3.12 → `curl -i https://<tu-api>.vercel.app/health` → 200 → abre `/docs`.
 
 ### 4 · Vercel: proyecto de la página
@@ -249,6 +249,7 @@ Pega la salida en [DESPLIEGUE.md](api/DESPLIEGUE.md) y cambia cada pieza a **eje
 
 | Fecha | Decisión | Por qué |
 |---|---|---|
+| 15 dic 2026 | Rama `proyecto-final` desde la `main` del profesor | Tres ramas, un propósito cada una: `main` = profesor · `mis-notas` = leer el curso · `proyecto-final` = desarrollar y publicar (Vercel publica solo esta) |
 | 15 dic 2026 | Separar la entrega en `proyecto-entrega/` (copia de la plantilla) | Lo de clase (`encuentros/`) no se mezcla con lo que se presenta, y no choca con la carpeta `09-…` que subirá el profesor |
 | 15 dic 2026 | Partir de mi cafe_api del E8 ya resuelta | Los criterios de la entrega son de esa API (regla de 2 tazas → 409) |
 | 15 dic 2026 | La cata con Strategy (`policies.py`) | [DECISIONES.md](api/DECISIONES.md), 1 |
