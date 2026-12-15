@@ -8,6 +8,7 @@
 | Documentación de la API (lo que pide el profesor) | <https://cata-de-cafe-api.vercel.app/docs> |
 | Página del café | <https://cata-de-cafe.vercel.app> |
 | Código | este repositorio, rama `proyecto-final`, carpeta `proyecto-entrega/` |
+| Explicación sin tecnicismos | [EXPLICACION.md](EXPLICACION.md) |
 
 ---
 

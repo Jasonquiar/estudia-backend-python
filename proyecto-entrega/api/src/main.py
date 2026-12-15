@@ -1,6 +1,7 @@
 """Rutas delgadas: reciben el pedido, llaman al servicio y traducen sus excepciones a 404, 409 y 403.
 Aquí no hay reglas del café ni consultas a MongoDB. Desde el E8 hay identidad: el token dice quién eres (401 si no se puede saber)
 y el servicio decide qué puedes hacer (403 si no)."""
+
 # 📝 Resumen: current_user = ¿quién eres? (401) · el servicio = ¿te toca? (403) · luego 404/409/422 como en el E7.
 # 📝 Entrega (E9): Vercel ejecuta este archivo como función → sys.path, /health, / → /docs, registro, mis reservas y la cata.
 import os
@@ -25,7 +26,16 @@ from errors import BusinessRuleError, ForbiddenError, NotFoundError  # noqa: E40
 from products_repo import ProductsRepo  # noqa: E402
 from reservations_repo import ReservationsRepo  # noqa: E402
 from schemas import (  # noqa: E402
-    ErrorOut, HealthOut, PreparationOut, RegisterIn, ReservationIn, ReservationOut, ReservationPatch, TastingOut, TokenOut, UserOut,
+    ErrorOut,
+    HealthOut,
+    PreparationOut,
+    RegisterIn,
+    ReservationIn,
+    ReservationOut,
+    ReservationPatch,
+    TastingOut,
+    TokenOut,
+    UserOut,
 )
 from security import TokenAbsent, TokenExpired, TokenInvalid, create_access_token, decode_token  # noqa: E402
 from service import ReservationService  # noqa: E402
@@ -33,7 +43,18 @@ from users_repo import UsersRepo  # noqa: E402
 
 load_dotenv()  # lee .env si existe; las variables que ya están en el entorno ganan
 
+# Los grupos de /docs, en el orden en que se muestran. Cada ruta elige el suyo con tags=[...]
+TAGS = [
+    {"name": "operación", "description": "¿Está encendida la API? No toca la base de datos."},
+    {"name": "cuenta", "description": "Crear cuenta, iniciar sesión y ver quién eres. El token de POST /token se usa con **Authorize**."},
+    {"name": "carta", "description": "Las preparaciones de hoy y las tazas que quedan. No necesita sesión."},
+    {"name": "reservas", "description": "Reservar, ver, cambiar y cancelar **tus** reservas. Máximo 2 tazas por persona al día."},
+    {"name": "cata", "description": 'La cata del sábado: 8 cupos, 1 por persona. Se reserva con POST /reservations y `kind: "tasting"`.'},
+    {"name": "barista", "description": "Solo para la barista: todas las reservas del día. Un cliente recibe 403."},
+]
+
 app = FastAPI(
+    openapi_tags=TAGS,
     title="API del Café La Ladera",
     description="La carta de hoy, las reservas y la cata del sábado. Máximo 2 tazas por persona, la prensa francesa no se reserva; "
     "la cata tiene 8 cupos, 1 por persona. Para reservar hay que iniciar sesión (POST /token) o crear cuenta (POST /register). "
@@ -118,8 +139,14 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/register", status_code=201, response_model=UserOut, responses={409: {"model": ErrorOut, "description": "Ese correo ya existe"}},
-          summary="Crear cuenta (cliente)")
+@app.post(
+    "/register",
+    status_code=201,
+    response_model=UserOut,
+    responses={409: {"model": ErrorOut, "description": "Ese correo ya existe"}},
+    summary="Crear cuenta (cliente)",
+    tags=["cuenta"],
+)
 def register(data: RegisterIn, users: UsersRepo = Depends(get_users)):
     try:
         register_user(users, data.email.lower(), data.password, "customer")  # nunca barista desde afuera
@@ -128,17 +155,12 @@ def register(data: RegisterIn, users: UsersRepo = Depends(get_users)):
     return {"email": data.email.lower(), "role": "customer"}
 
 
-@app.get("/me", response_model=UserOut, responses=UNAUTH, summary="¿Quién soy?")
-def me(user=Depends(current_user)):
-    return user
-
-
-@app.get("/tasting", response_model=TastingOut, summary="Cupos de la cata del sábado")
+@app.get("/tasting", response_model=TastingOut, summary="Cupos de la cata del sábado", tags=["cata"])
 def tasting(service: ReservationService = Depends(get_service)):
     return service.tasting_status()
 
 
-@app.post("/token", response_model=TokenOut, responses=UNAUTH, summary="Iniciar sesión")
+@app.post("/token", response_model=TokenOut, responses=UNAUTH, summary="Iniciar sesión", tags=["cuenta"])
 def login(form: OAuth2PasswordRequestForm = Depends(), users: UsersRepo = Depends(get_users)):
     user = authenticate_user(users, form.username, form.password)
     if user is None:
@@ -146,37 +168,55 @@ def login(form: OAuth2PasswordRequestForm = Depends(), users: UsersRepo = Depend
     return {"access_token": create_access_token(user["email"], user["role"]), "token_type": "bearer"}
 
 
-@app.get("/preparations", response_model=list[PreparationOut], summary="La carta de hoy")
+@app.get("/me", response_model=UserOut, responses=UNAUTH, summary="¿Quién soy?", tags=["cuenta"])
+def me(user=Depends(current_user)):
+    return user
+
+
+@app.get("/preparations", response_model=list[PreparationOut], summary="La carta de hoy", tags=["carta"])
 def list_preparations(service: ReservationService = Depends(get_service)):
     return service.list_preparations()
 
 
-@app.get("/preparations/{sku}", response_model=PreparationOut, responses=NOT_FOUND, summary="Una preparación")
+@app.get("/preparations/{sku}", response_model=PreparationOut, responses=NOT_FOUND, summary="Una preparación", tags=["carta"])
 def read_preparation(sku: str, service: ReservationService = Depends(get_service)):
     return service.get_preparation(sku)
 
 
 @app.post(
-    "/reservations", status_code=201, response_model=ReservationOut, responses={**UNAUTH, **NOT_FOUND, **CONFLICT}, summary="Reservar"
+    "/reservations",
+    status_code=201,
+    response_model=ReservationOut,
+    responses={**UNAUTH, **NOT_FOUND, **CONFLICT},
+    summary="Reservar",
+    tags=["reservas"],
 )
 def create_reservation(data: ReservationIn, user=Depends(current_user), service: ReservationService = Depends(get_service)):
     return service.create_reservation(data, owner=user["email"])
 
 
 @app.get(
-    "/reservations", response_model=list[ReservationOut], responses={**UNAUTH, **FORBIDDEN}, summary="Todas las reservas (solo barista)"
+    "/reservations",
+    response_model=list[ReservationOut],
+    responses={**UNAUTH, **FORBIDDEN},
+    summary="Todas las reservas (solo barista)",
+    tags=["barista"],
 )
 def list_reservations(user=Depends(current_user), service: ReservationService = Depends(get_service)):
     return service.list_reservations(user)
 
 
-@app.get("/reservations/mine", response_model=list[ReservationOut], responses=UNAUTH, summary="Mis reservas")
+@app.get("/reservations/mine", response_model=list[ReservationOut], responses=UNAUTH, summary="Mis reservas", tags=["reservas"])
 def my_reservations(user=Depends(current_user), service: ReservationService = Depends(get_service)):
     return service.list_mine(user)
 
 
 @app.get(
-    "/reservations/{reservation_id}", response_model=ReservationOut, responses={**UNAUTH, **FORBIDDEN, **NOT_FOUND}, summary="Una reserva"
+    "/reservations/{reservation_id}",
+    response_model=ReservationOut,
+    responses={**UNAUTH, **FORBIDDEN, **NOT_FOUND},
+    summary="Una reserva",
+    tags=["reservas"],
 )
 def read_reservation(reservation_id: str, user=Depends(current_user), service: ReservationService = Depends(get_service)):
     return service.read_reservation(reservation_id, user)
@@ -187,6 +227,7 @@ def read_reservation(reservation_id: str, user=Depends(current_user), service: R
     response_model=ReservationOut,
     responses={**UNAUTH, **FORBIDDEN, **NOT_FOUND, **CONFLICT},
     summary="Cambiar tazas",
+    tags=["reservas"],
 )
 def update_reservation(
     reservation_id: str, patch: ReservationPatch, user=Depends(current_user), service: ReservationService = Depends(get_service)
@@ -194,7 +235,9 @@ def update_reservation(
     return service.update_cups(reservation_id, patch.cups, user)
 
 
-@app.delete("/reservations/{reservation_id}", status_code=204, responses={**UNAUTH, **FORBIDDEN, **NOT_FOUND}, summary="Cancelar")
+@app.delete(
+    "/reservations/{reservation_id}", status_code=204, responses={**UNAUTH, **FORBIDDEN, **NOT_FOUND}, summary="Cancelar", tags=["reservas"]
+)
 def cancel_reservation(reservation_id: str, user=Depends(current_user), service: ReservationService = Depends(get_service)):
     service.cancel_reservation(reservation_id, user)
     return Response(status_code=204)
