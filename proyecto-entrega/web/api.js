@@ -5,7 +5,7 @@
 //   - Publicada: la de Vercel. Esta URL NO es un secreto: cualquiera la ve en el navegador.
 //   - Para probar otra: agrega ?api=https://otra-url al final de la dirección de la página.
 const LOCAL_API = "http://127.0.0.1:8000";
-const PUBLISHED_API = "https://cafe-ladera-api.vercel.app";   // ← cámbiala si Vercel te da otra
+const PUBLISHED_API = "https://cata-de-cafe-api.vercel.app";   // ← el dominio del proyecto de la API en Vercel
 
 const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
 const API_URL = (new URLSearchParams(location.search).get("api") || (isLocal ? LOCAL_API : PUBLISHED_API)).replace(/\/$/, "");

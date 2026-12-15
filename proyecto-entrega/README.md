@@ -5,9 +5,51 @@
 
 | | Enlace |
 |---|---|
-| Documentación de la API (lo que pide el profesor) | `https://<tu-api>.vercel.app/docs` · *pendiente de publicar* |
-| Página del café | `https://<tu-web>.vercel.app` · *pendiente de publicar* |
+| Documentación de la API (lo que pide el profesor) | <https://cata-de-cafe-api.vercel.app/docs> |
+| Página del café | <https://cata-de-cafe.vercel.app> · *pendiente de publicar* |
 | Código | este repositorio, rama `proyecto-final`, carpeta `proyecto-entrega/` |
+
+---
+
+## En pocas palabras
+
+**Qué es:** el sistema de reservas de un café. Un cliente entra a la página, ve qué tazas quedan hoy, crea su cuenta y reserva hasta 2 tazas o un cupo en la cata del sábado. La barista entra con su cuenta y ve todas las reservas.
+
+**Tres piezas, cada una en un lugar distinto:**
+
+| Pieza | Carpeta | Qué hace | Dónde vive publicada |
+|---|---|---|---|
+| **La vista** (lo que se ve) | `web/` | HTML, CSS y JavaScript. No guarda nada: le pide todo a la API | Vercel, proyecto 2 (estático) |
+| **La lógica** (las reglas) | `api/` | Python con FastAPI. Recibe pedidos, revisa las reglas y responde JSON | Vercel, proyecto 1 (función) |
+| **Los datos** (la memoria) | ninguna | MongoDB Atlas, base `cafe_entrega_dev`: preparaciones, usuarios y reservas | Atlas, proyecto Estud_IA |
+
+📝 La conexión a Atlas **no está escrita en el código**. La API la lee de la variable `MONGO_URI`: en tu computador sale de `api/.env` (que no se sube a GitHub), y en Vercel de **Environment Variables**. Así el repositorio puede ser público sin mostrar la clave.
+
+### Cómo se usa
+
+| Quién | Por dónde | Qué puede hacer |
+|---|---|---|
+| Cualquier persona | La **página** | Ver la carta, crear cuenta, reservar, cambiar o cancelar sus reservas |
+| Quien quiera probar la API sin página | **`/docs`** de la API | Cada ruta tiene un botón **Try it out**. Para las rutas con candado: **Authorize** con tu correo y clave |
+| El profesor o una prueba automática | La terminal | `python scripts/smoke.py <url-api>` recorre registro → token → reserva → regla 409 → cancelar |
+
+### El recorrido de una reserva (en qué orden pasan los archivos)
+
+Cuando alguien pulsa **Reservar** en la página:
+
+```text
+web/app.js            ① toma lo que escribió la persona (preparación, tazas, celular)
+web/api.js            ② lo envía por fetch a POST /reservations, con el token de la sesión
+──────────── Internet ────────────
+api/src/main.py       ③ la ruta: ¿hay token? (si no, 401) · ¿los datos tienen la forma de schemas.py? (si no, 422)
+api/src/service.py    ④ el servicio: aplica las reglas del café
+api/src/policies.py   ⑤ la regla según el tipo: taza normal (máx. 2 por celular) o cata (1 cupo) → 409 si no cumple
+api/src/*_repo.py     ⑥ el repositorio: guarda en MongoDB y descuenta tazas, en una sola operación
+──────────── Atlas ───────────────
+main.py → api.js      ⑦ responde 201 con la reserva en JSON · app.js la pinta en "Mis reservas"
+```
+
+Las demás carpetas apoyan a estas: `api/tests/` comprueba cada paso sin abrir la página, `api/src/seed.py` llena la base con datos de ejemplo, y `api/scripts/smoke.py` prueba la API ya publicada.
 
 ---
 
@@ -198,23 +240,23 @@ git push origin proyecto-final
 2. **Root Directory:** `proyecto-entrega/api` · **Framework Preset:** FastAPI (o Other). No hace falta build command.
 3. **Environment Variables** (la lista completa está en [DESPLIEGUE.md](api/DESPLIEGUE.md)): `MONGO_URI`, `MONGO_DB=cafe_entrega_dev` y un `JWT_SECRET` nuevo. `ALLOWED_ORIGINS` se pone en el paso 5.
 4. **Settings → Git → Production Branch:** `proyecto-final` (la rama de desarrollo; `main` es del profesor y `mis-notas` son las notas del curso).
-5. Deploy → en el log debe salir Python 3.12 → `curl -i https://<tu-api>.vercel.app/health` → 200 → abre `/docs`.
+5. Deploy → en el log debe salir Python 3.12 → `curl -i https://cata-de-cafe-api.vercel.app/health` → 200 → abre `/docs`.
 
 ### 4 · Vercel: proyecto de la página
 
 1. **Add New → Project** → el mismo repositorio, **Root Directory:** `proyecto-entrega/web`, **Framework Preset:** Other.
 2. Antes del deploy, pon la URL real de tu API en `web/api.js`:
    ```js
-   const PUBLISHED_API = "https://<tu-api>.vercel.app";
+   const PUBLISHED_API = "https://cata-de-cafe-api.vercel.app";
    ```
    Haz commit y push; Vercel vuelve a publicar solo.
 
 ### 5 · Unir las dos con CORS
 
-En el proyecto de la **API** → Environment Variables → `ALLOWED_ORIGINS=https://<tu-web>.vercel.app` (sin `/` al final) → **Redeploy**: CORS se lee al arrancar. Después:
+En el proyecto de la **API** → Environment Variables → `ALLOWED_ORIGINS=https://cata-de-cafe.vercel.app` (sin `/` al final) → **Redeploy**: CORS se lee al arrancar. Después:
 
 ```bash
-python scripts/smoke.py https://<tu-api>.vercel.app https://<tu-web>.vercel.app     # todo ✅
+python scripts/smoke.py https://cata-de-cafe-api.vercel.app https://cata-de-cafe.vercel.app     # todo ✅
 ```
 
 Pega la salida en [DESPLIEGUE.md](api/DESPLIEGUE.md) y cambia cada pieza a **ejecutado**.
@@ -232,7 +274,7 @@ Pega la salida en [DESPLIEGUE.md](api/DESPLIEGUE.md) y cambia cada pieza a **eje
 
 | Criterio | Evidencia |
 |---|---|
-| 1 · Publicado | `curl -i https://<tu-api>.vercel.app/health` → 200 · `/preparations` en el navegador |
+| 1 · Publicado | `curl -i https://cata-de-cafe-api.vercel.app/health` → 200 · `/preparations` en el navegador |
 | 2 · Tarea completa en la URL | `python scripts/smoke.py <url-api>` → registro 201 · token 200 · reserva 201 · regla 409 · borrar 204 |
 | 3 · Sin secretos en el repo | `git ls-files -- '*.env' '.env'` no imprime nada · las variables están solo en Vercel |
 | 4 · Una decisión escrita | [api/DECISIONES.md](api/DECISIONES.md) (Strategy para la cata, y tres más) |
@@ -243,7 +285,9 @@ Pega la salida en [DESPLIEGUE.md](api/DESPLIEGUE.md) y cambia cada pieza a **eje
 |---|---|---|
 | API en local con MongoDB | **ejecutado** | 57 passed · smoke 8/8 (ver DESPLIEGUE.md) |
 | Página en local contra la API | **ejecutado** (sin navegador) | Llamadas reales de `api.js` con 200, 201, 204, 401, 403, 409 y 422 · CORS 5500 ✅ |
-| Atlas, Vercel API, Vercel web | **pendiente** | Pasos 1 a 5 de "Cómo publicarlo" |
+| Atlas (proyecto Estud_IA) | **ejecutado** | `cafe_entrega_dev` sembrada · smoke local contra Atlas 8/8 |
+| Vercel API | **ejecutado** | `python scripts/smoke.py https://estudia-backend-python.vercel.app` → 8/8 (15 dic 2026) |
+| Vercel web + CORS | **pendiente** | Pasos 4 y 5 de "Cómo publicarlo" |
 
 ## Bitácora de decisiones
 
