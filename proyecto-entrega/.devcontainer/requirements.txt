@@ -1,0 +1,2 @@
+# Librerías del proyecto en el codespace: las de la API (incluye pytest, uvicorn y ruff)
+-r ../api/requirements-dev.txt

@@ -1,0 +1,9 @@
+# Lo que Vercel NO sube: secretos, entornos locales, pruebas y cachés
+.venv
+.env
+.env.*
+tests
+scripts
+.pytest_cache
+.ruff_cache
+__pycache__

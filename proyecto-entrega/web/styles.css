@@ -1,0 +1,875 @@
+/* Café La Ladera · estilos (diseño del profesor; la sección 13 es lo nuevo de la entrega: cuenta, barista y «Detrás de escena») */
+
+/* 0. Los colores y medidas se nombran una vez y se reutilizan con var(--nombre) */
+:root {
+  --paper: #f5f4f0;          /* fondo */
+  --white: #ffffff;
+  --ink: #17130f;            /* texto principal */
+  --muted: #5b554e;          /* texto secundario: 7:1 sobre el fondo */
+  --line: #dcd8d0;           /* bordes y divisiones */
+  --accent: #1f6b47;         /* verde de hoja de café: el único color de acento */
+  --accent-soft: #e2eee6;
+  --radius: 14px;
+  --warn: #8a4b00;           /* 4xx: ámbar oscuro, 4.5:1 sobre su fondo */
+  --warn-soft: #fbefdc;
+  --danger: #8c1d18;         /* 5xx o sin respuesta */
+  --danger-soft: #fdecea;
+  --font: "Archivo", Arial, Helvetica, sans-serif;
+}
+
+/* 1. El ancho que escribo incluye el relleno y el borde */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Base: pensada primero para una pantalla angosta */
+html {
+  scroll-behavior: smooth;   /* los enlaces del menú bajan sin saltar */
+  scroll-padding-top: 5rem;  /* el encabezado fijo no tapa el título de la sección */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;           /* el tamaño que la persona eligió en su navegador */
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--white);
+}
+
+/* El contenido nunca pasa de 70rem y queda centrado; las franjas de color sí ocupan todo el ancho */
+.wrap {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-stretch: 125%;        /* Archivo en su versión ancha: los títulos se sienten de barra */
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 2rem;
+  margin: 0 0 1rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+section {
+  padding: 4rem 0;
+}
+
+/* 3. Encabezado: se queda arriba al bajar por la página */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;             /* Flexbox: marca y menú en una fila */
+  flex-wrap: wrap;           /* si no caben, bajan a la siguiente línea */
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+nav a {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* 4. Portada: el texto y el dibujo; en pantalla ancha, uno al lado del otro */
+.hero {
+  padding: 3rem 0 4rem;
+}
+
+.hero-grid {
+  display: grid;             /* Grid: en el celular una columna */
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+h1 {
+  font-size: 3rem;
+  margin: 0 0 1rem;
+}
+
+.sub {
+  margin: 0 0 1.5rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.lead {
+  font-size: 1.25rem;
+  max-width: 30rem;
+  margin: 0 0 2rem;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin: 0 0 2.5rem;
+}
+
+.text-link {
+  font-weight: 700;
+}
+
+.facts {
+  list-style: none;
+  padding: 1.5rem 0 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.facts strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+.photo {
+  width: 100%;               /* nunca más ancha que su contenedor */
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.note {
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+/* 5. Botones: uno lleno para la acción principal y uno de borde para los filtros */
+button,
+.button {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover,
+.button:hover {
+  background: var(--accent);
+}
+
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#filters button {
+  padding: 0.5rem 1.1rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+#filters button:hover {
+  border-color: var(--ink);
+}
+
+#filters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+/* 6. La carta: una lista como la de la barra; cada fila usa Grid para ordenar sus partes */
+#menu-section {
+  background: var(--white);
+}
+
+#product-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr auto;   /* nombre a la izquierda, precio a la derecha */
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.product h3 {
+  font-size: 1.5rem;
+}
+
+.product p {
+  margin: 0;
+  grid-column: 1 / -1;      /* la descripción ocupa toda la fila */
+  color: var(--muted);
+}
+
+.product .price {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;   /* los números del precio quedan alineados */
+}
+
+.product > :last-child {
+  margin-top: 0.75rem;
+  justify-self: start;
+}
+
+.product .reserve {
+  padding: 0.5rem 1.1rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.product .reserve:hover {
+  background: var(--accent);
+  color: var(--white);
+}
+
+@media (min-width: 48rem) {
+  .product {
+    grid-template-columns: 14rem 1fr 9rem 13rem;   /* nombre · descripción · precio · acción */
+    align-items: center;
+  }
+
+  .product p {
+    grid-column: auto;
+  }
+
+  .product .price {
+    grid-column: auto;
+    grid-row: auto;
+    text-align: right;
+  }
+
+  .product > :last-child {
+    margin-top: 0;
+    justify-self: end;
+  }
+}
+
+.empty {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* 7. Formularios */
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 4rem;
+}
+
+form {
+  max-width: 30rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-bottom: 0.375rem;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  height: 3rem;              /* campos y listas desplegables del mismo alto */
+  margin-bottom: 1.25rem;
+  padding: 0 0.875rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #b9b3a9;   /* 3:1 contra el fondo: se ve dónde está el campo */
+  border-radius: 10px;
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;   /* preparación ancha, tazas angosta */
+  gap: 1rem;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border: 2px solid #b3261e;   /* el color acompaña al mensaje, no lo reemplaza */
+}
+
+.message,
+#message,
+#tasting-message {
+  max-width: 30rem;
+  min-height: 1.5em;
+  margin: 1.25rem 0 0;
+  padding: 0.875rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.message:empty,
+#message:empty,
+#tasting-message:empty {
+  padding: 0;
+}
+
+.error {
+  background: #fdecea;
+  color: #8c1d18;
+}
+
+.ok {
+  background: var(--accent-soft);
+  color: #17502f;
+}
+
+.info {
+  background: #ecebe6;
+  color: var(--ink);
+}
+
+#tasting-form {
+  margin-top: 2.5rem;
+}
+
+/* Reservas de hoy: el conteo grande y la lista debajo */
+#bookings {
+  padding-top: 0;
+}
+
+#left,
+#seats-left {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#booking-list,
+#tasting-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#booking-list li,
+#tasting-list li {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+/* 8. La cata: una franja oscura de lado a lado */
+#tasting {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+#tasting .note {
+  color: #c9c2b8;            /* claro sobre el fondo oscuro: más de 9:1 */
+}
+
+#tasting-list li {
+  border-color: #3a342e;
+}
+
+#tasting label {
+  color: var(--paper);
+}
+
+#tasting button {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#tasting button:hover {
+  background: var(--accent);
+  color: var(--white);
+}
+
+/* 9. Visitas: una tarjeta por persona */
+#visit-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+#visit-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.visit {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: 0 1px 2px rgb(23 19 15 / 6%), 0 8px 24px rgb(23 19 15 / 6%);
+}
+
+.visit h3 {
+  margin: 0 0 0.5rem;
+}
+
+.visit p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* 10. Horario y pie */
+#hours {
+  border-top: 1px solid var(--line);
+}
+
+#hours p {
+  font-size: 1.125rem;
+  margin: 0 0 0.5rem;
+}
+
+footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+footer p {
+  margin: 0 0 0.25rem;
+}
+
+/* 11. Pantallas anchas: desde 48rem (unos 768 px) */
+@media (min-width: 48rem) {
+  section {
+    padding: 6rem 0;
+  }
+
+  h1 {
+    font-size: 5rem;
+  }
+
+  h2 {
+    font-size: 2.75rem;
+  }
+
+  .hero {
+    padding: 4rem 0 6rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+  }
+
+  .facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #bookings {
+    padding-top: 6rem;
+  }
+
+  #tasting-form {
+    margin-top: 0;
+  }
+
+  #visit-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 12. Accesibilidad: el foco se ve siempre y nada se mueve si la persona lo pidió */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#tasting a:focus-visible,
+#tasting button:focus-visible,
+#tasting input:focus-visible {
+  outline-color: #7fd1a5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* 13. Lo nuevo de la entrega: la página habla con la API */
+
+/* La sesión arriba a la derecha: dice quién eres sin bajar hasta «Tu cuenta» */
+.session-pill {
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.session-pill.in {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ¿La API está viva? (GET /health) */
+.api-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.api-status .dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.api-status.up .dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.api-status.down {
+  color: var(--danger);
+}
+
+.api-status.down .dot {
+  background: var(--danger);
+}
+
+/* De qué ruta sale cada dato */
+.source {
+  margin: -0.5rem 0 1.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+#tasting .source {
+  color: #c9c2b8;
+}
+
+code {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9em;
+}
+
+/* Botones de apoyo: de borde, para que la acción principal siga siendo la llena */
+button.secondary,
+button.small {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+button.secondary:hover,
+button.small:hover {
+  border-color: var(--ink);
+  background: transparent;
+}
+
+button.small {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.875rem;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+#tasting button.small {
+  background: transparent;
+  color: var(--paper);
+  border-color: #5a524a;
+}
+
+/* Tu cuenta */
+#account {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.who-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.role {
+  font-size: 0.8125rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tabs [role="tab"] {
+  padding: 0.5rem 1.1rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+/* Mis reservas y los cupos: texto a la izquierda, acciones a la derecha */
+#booking-list li.booking,
+#tasting-list li.booking {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.empty-item {
+  color: var(--muted);
+}
+
+/* Panel de la barista: una tabla que se desliza de lado en el celular */
+#barista {
+  border-top: 1px solid var(--line);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  background: var(--white);
+  border-radius: var(--radius);
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0 0 0.75rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+th {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* Detrás de escena: el registro de llamadas, como la pestaña Red de F12 */
+#behind {
+  background: #ecebe6;
+}
+
+.api-url {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+#log {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.call {
+  display: grid;
+  grid-template-columns: auto 1fr auto;   /* código · ruta · tiempo */
+  align-items: center;
+  gap: 0.25rem 0.85rem;
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  border-radius: 10px;
+  animation: arrive 0.3s ease-out;
+}
+
+.call code {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.call .ms {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.call p {
+  grid-column: 2 / -1;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* El color acompaña al número, no lo reemplaza */
+.chip {
+  min-width: 3.25rem;
+  text-align: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip.s2 {
+  background: var(--accent-soft);
+  color: #17502f;
+}
+
+.chip.s4 {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.chip.s5,
+.chip.s0 {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call {
+    animation: none;
+  }
+}

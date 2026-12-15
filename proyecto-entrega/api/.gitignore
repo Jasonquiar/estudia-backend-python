@@ -1,0 +1,9 @@
+# .env nunca se sube; .env.example sí (excepción con !)
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.vercel/

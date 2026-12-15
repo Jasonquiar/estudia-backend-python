@@ -1,0 +1,8 @@
+# Solo lo que la API necesita para CORRER: esto es lo que Vercel instala.
+# Lo de desarrollo (servidor local, pruebas, linter) está en requirements-dev.txt.
+fastapi>=0.115
+pymongo>=4.13
+pyjwt>=2.8
+pwdlib[argon2]>=0.2
+python-dotenv>=1.0
+python-multipart>=0.0.9
