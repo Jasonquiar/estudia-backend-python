@@ -36,7 +36,7 @@
 ## Cómo se conecta todo
 
 ```text
- Tú (navegador)                          GitHub (rama mis-notas)
+ Tú (navegador)                          GitHub (rama proyecto-final)
       │                                        │ git push
       ▼                                        ▼
  ┌──────────────────────┐  fetch + token  ┌──────────────────────────┐  pymongo  ┌─────────────────────┐
